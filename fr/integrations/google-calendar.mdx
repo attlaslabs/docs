@@ -1,83 +1,91 @@
 ---
 title: "Intégration Google Calendar"
-sidebarTitle: "Agenda Google"
+sidebarTitle: "Google Calendar"
 description: "Connectez votre agenda à votre Attlas Chat, permettant aux visiteurs et prospects de réserver, consulter et annuler des rendez-vous directement via la conversation."
 og:image: "/images/thumbs/thumb_google-calendar.webp"
 ---
 
-L'intégration Google Calendar transforme votre Attlas Chat en un planificateur automatique disponible 24h/24 et 7j/7. Au lieu de rediriger les utilisateurs vers des pages de réservation tierces, votre chat gère tout le processus de réservation de manière dynamique dans la fenêtre de discussion.
+L'intégration Google Calendar transforme votre Attlas Chat en un planificateur automatisé disponible 24h/24 et 7j/7. Au lieu de rediriger les utilisateurs vers des pages de planification tierces, votre chat gère l'ensemble du processus de réservation de manière dynamique dans la fenêtre de chat.
 
-Il vérifie votre disponibilité en temps réel, respecte vos préférences de planification, capture les informations des prospects et envoie automatiquement les invitations d'agenda.
+Il vérifie votre disponibilité en temps réel, respecte vos préférences de planification, capture les informations des prospects et envoie automatiquement les invitations de calendrier.
 
 ---
 
 ## Avantages clés
 
-- **Aucune friction de réservation** : Les visiteurs peuvent réserver un rendez-vous instantanément dans le flux de la conversation. Pas besoin de cliquer sur des liens externes, de s'inscrire à des services ou de quitter votre site.
-- **Toujours synchronisé** : Le chat vérifie en temps réel les créneaux occupés de votre agenda avant de proposer un horaire aux visiteurs.
-- **Planification dynamique et contextuelle** : Vous pouvez indiquer au chat exactement quel type de réunions vous souhaitez organiser et quelles questions poser. L'IA adapte la conversation en fonction de vos instructions.
-- **Invitations automatiques** : Dès qu'une réservation est confirmée, le chat programme automatiquement le rendez-vous dans votre Agenda Google et envoie une invitation avec un lien d'annulation au visiteur.
-- **Génération de leads sans effort** : Lorsqu'un visiteur réserve un rendez-vous, il est automatiquement enregistré comme prospect avec ses coordonnées dans votre base de données, vous offrant un pipeline structuré.
+- **Zéro friction de réservation** : Les visiteurs peuvent réserver un rendez-vous instantanément dans le fil de leur conversation. Pas besoin de cliquer sur des liens externes, de s'inscrire à des services ou de quitter votre site web.
+- **Formulaires de qualification intégrés** : Connectez un formulaire de réservation conversationnel pour qualifier les prospects, recueillir les exigences du projet et collecter les créneaux de réunion souhaités avant la planification.
+- **Toujours synchronisé** : Le chat vérifie les créneaux occupés de votre agenda en temps réel avant de proposer un horaire aux visiteurs.
+- **Planification dynamique et contextuelle** : Vous pouvez indiquer au chat exactement quel type de rendez-vous vous souhaitez organiser et quelles questions poser. L'IA adapte la conversation en fonction de vos instructions.
+- **Invitations automatiques au calendrier** : Une fois la réservation confirmée, le chat planifie automatiquement le rendez-vous dans votre Google Calendar et envoie une invitation avec un lien d'annulation au visiteur.
+- **Génération de prospects sans effort** : Lorsqu'un visiteur réserve un rendez-vous, il est automatiquement enregistré comme prospect avec ses coordonnées dans votre base de données, vous offrant un pipeline structuré.
 - **Gestion instantanée des annulations** : Vous et vos visiteurs pouvez annuler facilement les rendez-vous. Les visiteurs peuvent demander une annulation directement via le chat et vous pouvez gérer tous les rendez-vous à venir depuis votre tableau de bord.
 
 ---
 
 ## Capture et synchronisation des contacts
 
-Chaque fois qu'un visiteur planifie un rendez-vous, Attlas Chat capture automatiquement ses coordonnées pour vous aider à construire votre pipeline de prospects :
+Chaque fois qu'un visiteur planifie un rendez-vous, Attlas Chat capture automatiquement ses informations pour vous aider à constituer votre pipeline de prospects :
 
 ![Capture de contact dans Attlas](/images/calendar_4.webp)
 
-- **Informations requises** : L'assistant recueille toujours au minimum l'e-mail et le nom du visiteur avant de finaliser un rendez-vous.
-- **Base de données prospects** : Les informations collectées (prénom, nom, e-mail, numéro de téléphone si requis et le contexte/notes de la conversation) sont automatiquement enregistrées ou mises à jour dans la base de données de votre espace de travail.
-- **Tableau de bord des contacts** : Tous les prospects capturés via votre intégration d'agenda sont regroupés et consultables en un seul endroit sur votre tableau de bord, sous [Contacts](https://attlas.so/contacts).
+- **Coordonnées requises** : L'assistant recueille toujours au minimum l'email et le nom du visiteur avant de finaliser un rendez-vous.
+- **Réponses du formulaire dans les notes de l'événement** : Toutes les réponses de qualification collectées par votre formulaire de réservation connecté sont enregistrées dans la fiche contact de votre CRM et incluses dans la description de l'événement Google Calendar.
+- **Base de données des prospects** : Les informations recueillies sur le visiteur (prénom, nom, email, numéro de téléphone si requis et contexte/notes de conversation) sont automatiquement enregistrées ou mises à jour dans la base de données de votre espace de travail.
+- **Tableau de bord des contacts** : Tous les prospects capturés via votre intégration de calendrier sont regroupés et consultables au même endroit sur votre tableau de bord, dans la section [Contacts](https://attlas.so/contacts).
 
 ---
 
-## Comment ça fonctionne
+## Fonctionnement
 
 Voici comment le système orchestre une expérience de réservation fluide :
 
-1. **Vérification de la disponibilité** : Le visiteur demande à planifier un rendez-vous. Attlas Chat effectue instantanément une vérification en arrière-plan des créneaux occupés de votre Agenda Google et de vos horaires de travail personnalisés.
-2. **Collecte des détails** : Le chat recueille le nom, l'adresse e-mail et tout renseignement complémentaire que vous avez demandé (comme la taille de l'entreprise ou les objectifs du projet).
-3. **Réservation de l'événement** : L'IA réserve le rendez-vous. En coulisses :
-   - Un événement est créé dans votre Agenda Google.
-   - Une invitation est envoyée dans la boîte de réception du visiteur.
-   - Les détails du visiteur sont enregistrés dans votre base de données en tant que nouveau prospect.
-4. **Affichage de la confirmation** : Une carte de réservation visuelle et claire apparaît dans l'interface de chat, confirmant l'heure et la date du rendez-vous.
+1. **Qualification via votre formulaire de réservation** : Lorsqu'un visiteur demande un rendez-vous, le chat lance votre formulaire de réservation connecté. Il lui demande les informations requises, le type de rendez-vous (à partir de la première étape de choix du formulaire) et ses préférences de réunion.
+2. **Vérification de la disponibilité** : Attlas Chat effectue instantanément une vérification en arrière-plan des créneaux occupés de votre Google Calendar et de vos heures de travail personnalisées. Si le visiteur a sélectionné une date et une heure préférées dans le formulaire, l'IA vérifie d'abord ce créneau.
+3. **Réservation de l'événement** : L'IA confirme le rendez-vous. En arrière-plan :
+   - Un événement est créé dans votre Google Calendar avec toutes les réponses du visiteur dans les notes.
+   - Une invitation est envoyée par email au visiteur.
+   - Les coordonnées du visiteur sont enregistrées dans votre base de données en tant que nouveau prospect.
+4. **Affichage de la confirmation** : Une carte de réservation visuelle et claire apparaît dans l'interface du chat, confirmant la date et l'heure du rendez-vous.
 
 ---
 
 ## Comment le configurer
 
-La mise en route est simple et prend moins de deux minutes.
+La prise en main est simple et prend moins de deux minutes.
 
-### **1. Connectez votre Agenda Google**
+### 1. Connectez votre Google Calendar
 
-1. Accédez à votre tableau de bord **Paramètres**.
-2. Sélectionnez l'onglet **Intégrations**.
-3. Trouvez la carte **Google Calendar** et cliquez sur **Connecter**.
-4. Connectez-vous à votre compte Google et accordez les autorisations nécessaires pour gérer vos événements d'agenda.
-5. Sélectionnez l'agenda sur lequel vous souhaitez que le chat réserve des événements (par exemple, votre agenda principal lié à votre adresse e-mail).
+Vous pouvez connecter votre Google Calendar depuis deux endroits pratiques :
+
+- **Depuis les Paramètres** : Allez dans **Paramètres** > **Intégrations**, trouvez la carte **Google Calendar** et cliquez sur **Connecter**.
+- **Depuis l'éditeur de formulaire** : Dans la section **Après soumission** de n'importe quel formulaire, cliquez sur **Connecter** sur la ligne Google Calendar. Vous autoriserez Google et serez redirigé directement vers l'éditeur de formulaire.
+
+Connectez-vous à votre compte Google, accordez les autorisations nécessaires pour gérer les événements de votre calendrier et sélectionnez le calendrier sur lequel vous souhaitez que votre chat réserve les rendez-vous.
 
 ---
 
 ### 2. Définissez vos disponibilités et règles
 
-Configurez vos préférences de réservation directement dans votre tableau de bord. Toute modification est enregistrée automatiquement :
+Configurez vos préférences de réservation directement depuis votre tableau de bord :
 
-![Paramètres de Google Calendar](/images/calendar_1.webp)
+![Paramètres Google Calendar](/images/calendar_1.webp)
 
+- **Formulaire de réservation** : Sélectionnez le formulaire conversationnel qui servira de flux de réservation pour ce chat, ou cliquez sur **Nouveau** pour créer instantanément un formulaire de réservation prêt à l'emploi avec prénom, email et date souhaitée avec heure.
+- **Types de rendez-vous** : Gérés directement en tant que premier bloc **Choix** dans votre formulaire de réservation connecté (comme "Appel de découverte", "Démonstration produit" ou "Consultation de support"). Les visiteurs sélectionnent le type de rendez-vous dans le chat.
 - **Fuseau horaire** : Définissez votre fuseau horaire de travail.
-- **Types de rendez-vous** : Listez les types d'événements ou de sujets (par exemple, Appel de découverte, Démo produit) disponibles pour les visiteurs.
-- **Contexte de réservation** : Décrivez le type de réunion au chat. Par exemple : _« Ceci est un appel de découverte de 30 minutes. Veuillez demander au visiteur le site web de son entreprise et le principal défi auquel il est confronté. »_
+- **Contexte de réservation** : Décrivez le type de rendez-vous au chat. Par exemple : _"Ceci est un appel de découverte de 30 minutes. Veuillez demander au visiteur le site web de son entreprise et le principal défi auquel il est confronté."_
 - **Durée du rendez-vous** : Choisissez la durée des créneaux (par exemple, 15, 30, 45, 60 ou 90 minutes).
-- **Délai de prévenance** : Évitez les surprises de dernière minute en définissant un délai minimum de préavis (par exemple, pas de réservation moins de 24 heures à l'avance).
+- **Préavis minimum** : Évitez les surprises de dernière minute en définissant un délai de préavis minimum (par exemple, pas de réservation moins de 24 heures à l'avance).
 - **Exiger le numéro de téléphone** : Activez cette option si vous souhaitez rendre le numéro de téléphone obligatoire pour toutes les réservations.
 
-![Paramètres de disponibilité de Google Calendar](/images/calendar_2.webp)
+![Paramètres de disponibilité Google Calendar](/images/calendar_2.webp)
 
-- **Planning hebdomadaire** : Choisissez les jours de la semaine et les heures auxquelles vous êtes disponible pour des rendez-vous.
+- **Planning hebdomadaire** : Choisissez les jours de la semaine et les heures auxquels vous êtes disponible pour des rendez-vous.
+
+<Tip>
+  Dans votre formulaire connecté, activez **Inclure l'heure** sur le champ **Date souhaitée**. Cela permet aux visiteurs de sélectionner directement l'heure de rendez-vous souhaitée depuis la barre de chat, ce qui permet au calendrier de vérifier la disponibilité sans tour de conversation supplémentaire.
+</Tip>
 
 ---
 
@@ -85,6 +93,6 @@ Configurez vos préférences de réservation directement dans votre tableau de b
 
 ![Rendez-vous à venir](/images/calendar_3.webp)
 
-- **Voir les rendez-vous à venir** : Vous pouvez consulter tous les rendez-vous confirmés à venir, les détails des visiteurs et les horaires programmés directement depuis la section **Rendez-vous** de vos paramètres.
-- **Annuler des rendez-vous** : Besoin de reporter ou d'annuler ? Cliquez sur **Annuler** à côté d'un rendez-vous dans votre tableau de bord. Le système le supprimera automatiquement de votre Agenda Google, informera le visiteur et mettra à jour vos enregistrements.
-- **Annulations initiées par les visiteurs** : Si un visiteur revient dans le chat et demande à annuler son rendez-vous, Attlas Chat lui demandera son adresse e-mail, vérifiera l'événement programmé et l'annulera instantanément.
+- **Voir les rendez-vous à venir** : Vous pouvez consulter tous les rendez-vous à venir confirmés, les détails des visiteurs et les heures planifiées directement depuis la section **Rendez-vous** dans vos paramètres.
+- **Annuler des rendez-vous** : Besoin de reprogrammer ou d'annuler ? Cliquez sur **Annuler** à côté du rendez-vous concerné dans votre tableau de bord. Le système le supprimera automatiquement de votre Google Calendar, avertira le visiteur et mettra à jour vos enregistrements.
+- **Annulations par le visiteur** : Si un visiteur revient sur le chat et demande à annuler son rendez-vous, Attlas Chat lui demandera son adresse email, vérifiera son événement planifié et l'annulera instantanément.

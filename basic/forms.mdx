@@ -64,7 +64,7 @@ When the form reaches an answer block, the chat input bar adapts to what is expe
 | **Text** | `/text` | Standard text input. | Non-empty text with optional maximum length. Supports voice dictation on mobile. |
 | **Number** | `/number` | Numeric keyboard. | Numbers only, with optional minimum and maximum limits. |
 | **Link** | `/url` | URL keyboard. | Valid website address (`https://` added automatically if missing). |
-| **Period** | `/period` | Date range selector. | Start date and end date picker. |
+| **Period** | `/period` | Date range selector. | Start date and end date picker. Enable **Future dates only** to prevent selecting past dates. Covers full calendar dates without specific hours. |
 | **Upload a file** | `/file` | File attachment button. | Photos or PDF documents up to 20 MB. Enable **Several files (5 max)** for multiple uploads. Requires the Pro plan. |
 
 ### Contact fields
@@ -78,7 +78,11 @@ Contact fields capture visitor details and qualify leads in your CRM. Each conta
 | **Email** | `/email` | Captures and validates an email address. |
 | **Phone** | `/phone` | International phone input with country code selector. |
 | **WhatsApp** | `/whatsapp` | Phone input pre-filled with the visitor's detected country. |
-| **Preferred date** | `/schedule` | Date picker for meeting preferences or target dates. |
+| **Preferred date** | `/schedule` | Date picker for meeting preferences or target dates. Enable **Include time** in step settings to let visitors pick both a date and an exact hour. |
+
+<Tip>
+  When using **Preferred date** with a connected booking calendar, turn on **Include time**. This switches the input to a date and time picker in the visitor's local timezone, allowing the calendar to verify the slot immediately.
+</Tip>
 
 <Warning>
   A form needs at least one contact field to create a lead in your CRM. If you only ask choice, checkbox, or text questions, responses are stored in the conversation history but no contact card is created.
@@ -86,11 +90,13 @@ Contact fields capture visitor details and qualify leads in your CRM. Each conta
 
 ---
 
-## Thank-you message and redirection
+## Thank-you message and After submit actions
 
-The last block in your editor is the thank-you message. This message displays automatically when a visitor finishes the form.
+The last block in your editor is the thank-you message and its **After submit** settings.
 
-You can personalize this final message by typing `@` to cite any earlier response:
+### Customizing the thank-you message
+
+This message displays automatically when a visitor finishes the form. You can personalize this final message by typing `@` to cite any earlier response:
 
 ```text
 Thank you, @firstname! We received your request for @choice and will reach out via WhatsApp at @whatsapp.
@@ -98,14 +104,49 @@ Thank you, @firstname! We received your request for @choice and will reach out v
 
 If left empty, Attlas displays a default confirmation message in the visitor's language.
 
-### Automatic redirection
+---
 
-You can redirect visitors to an external address (such as a payment page, a calendar booking, or your main website) after they complete the form:
+### After submit settings
 
-1. Click the end block at the bottom of the form editor.
-2. Enter a full address (`https://...`) in the **Redirect URL** field.
+Expand the **After submit** section at the bottom of the form editor to configure what happens once a visitor completes the form:
 
-Once submitted, the chat displays your thank-you message and a **Continue** link. The page redirects automatically after 3 seconds. In embedded widgets and iframes, visitors tap **Continue** to open the link in the top window.
+#### 1. Google Calendar booking
+
+You can offer calendar booking immediately after the form:
+
+- **Connect your account**: If Google Calendar is not yet linked, click **Connect**. Attlas redirects to Google authorization and returns you directly to your form editor.
+- **Propose an appointment**: Turn on the Google Calendar switch. When active, completing the form offers a **"Book a time slot"** action in place of external redirection.
+- **Appointment types and notes**: The first choice step in your form automatically defines the appointment types (the event title), and the visitor's answers and contact details are attached to the calendar event.
+- **Configure availability**: Click **Settings** to open your calendar schedule, slot duration, minimum notice, and timezone without leaving the form editor.
+
+<Info>
+  The editor displays warning notices to help you tune your flow: if your form includes a **Preferred date** without an hour, or uses a **Period** range, an amber notice reminds you that the exact meeting time will still be confirmed with the visitor.
+</Info>
+
+#### 2. Automatic redirection
+
+Redirect visitors to an external URL (such as a payment page or your homepage) after they complete the form:
+
+1. Click **Redirect** in the After submit section.
+2. Enter a full address (`https://...`).
+
+Once submitted, the chat displays your thank-you message and a **Continue** link. The page redirects automatically after 3 seconds. In embedded widgets and iframes, visitors tap **Continue** to open the link in the parent window.
+
+#### 3. Lead notifications (Email & WhatsApp)
+
+Get notified instantly every time someone submits the form:
+
+- **Email**: Send submissions to your account email, or add custom team addresses.
+- **WhatsApp**: Deliver instant notification messages directly to WhatsApp numbers.
+- Multiple notification destinations are supported on Pro and Enterprise plans.
+
+#### 4. Webhook delivery
+
+Send structured lead data to your backend or automation tools:
+
+- Toggle the **Webhook** switch to enable or disable webhook dispatching specifically for this form.
+- Click **Connect** or **Edit** to configure your target URL and signing secret without leaving the editor.
+- Each completion delivers a `form_completed` event containing all responses and contact metadata.
 
 ---
 
@@ -114,15 +155,15 @@ Once submitted, the chat displays your thank-you message and a **Continue** link
 The form runs directly inside the chat interface:
 
 1. **Step by step**: The chat asks one question at a time.
-2. **Context-aware input**: For phone, date, or text inputs, the chat input bar displays a dedicated badge (such as "Your WhatsApp" or "Preferred date") and sets the correct mobile keyboard.
-3. **Side questions**: Visitors can click the **<kbd>×</kbd>** icon on the input badge to pause the form and ask a question. The chat answers using your knowledge base, then resumes the form at the current step.
+2. **Context-aware input**: For phone, date, or text inputs, the chat input bar displays a dedicated badge (such as "Your WhatsApp" or "Preferred date") and sets the correct mobile keyboard. When **Include time** is enabled on a date, the field opens a native date-time picker with the visitor's local timezone offset.
+3. **Mid-form questions**: Visitors can ask questions at any point during the form, either by tapping the **<kbd>×</kbd>** icon on the input badge or by typing their question directly into the chat bar. Single-line inputs automatically detect natural questions, while open-ended text fields use AI intent analysis to distinguish questions from answers. The assistant answers using your knowledge base, then promptly resumes the form at the current step.
 4. **Exit option**: Under choice or checkbox questions, visitors can tap **"Not now"** to leave the form flow without breaking the conversation.
 
 ---
 
 ## Connecting your form
 
-You can trigger a form through four different paths:
+You can trigger a form through five different paths:
 
 ### 1. Triggers
 
@@ -143,6 +184,10 @@ In **Actions** > **Goal**, select **Capture leads**. Attlas connects your lead o
 ### 4. Direct link
 
 Share a link with the `?form=<slug>` parameter to open your chat directly on a specific form.
+
+### 5. Google Calendar booking flow
+
+Link this form to your Google Calendar, either through the **Google Calendar** row in **After submit** or from **Settings** > **Integrations** > **Google Calendar**. When a visitor asks to book an appointment, the assistant launches this form to collect qualification responses and contact details before confirming the meeting.
 
 ---
 

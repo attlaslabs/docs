@@ -1,50 +1,52 @@
 ---
-title: "Integração com o Google Calendar"
+title: "Integração com Google Calendar"
 sidebarTitle: "Google Calendar"
-description: "Conecte seu calendário ao Attlas Chat, permitindo que visitantes e leads agendem, visualizem e cancelem reuniões diretamente na conversa."
+description: "Conecte seu calendário com seu Attlas Chat, permitindo que visitantes e leads agendem, visualizem e cancelem reuniões diretamente pela conversa."
 og:image: "/images/thumbs/thumb_google-calendar.webp"
 ---
 
-A integração com o Google Calendar transforma seu Attlas Chat em um agendador automático, funcionando 24 horas por dia, 7 dias por semana. Em vez de redirecionar os usuários para páginas de agendamento de terceiros, seu chat gerencia todo o fluxo de reservas de forma dinâmica na janela de conversa.
+A integração com o Google Calendar transforma o seu Attlas Chat em um agendador automático 24/7. Em vez de redirecionar usuários para páginas de agendamento de terceiros, seu chat gerencia todo o fluxo de reservas dinamicamente na janela do chat.
 
-Ele verifica sua disponibilidade em tempo real, respeita suas preferências de agendamento, captura informações de leads e envia convites de calendário automaticamente.
+Ele verifica sua disponibilidade em tempo real, respeita suas preferências de agendamento, captura informações dos leads e envia convites de calendário automaticamente.
 
 ---
 
 ## Principais benefícios
 
-- **Sem atritos no agendamento**: Visitantes podem reservar uma reunião instantaneamente dentro do fluxo da conversa. Não é necessário clicar em links externos, se inscrever em serviços ou sair do seu site.
-- **Sempre sincronizado**: O chat verifica os horários ocupados no seu calendário em tempo real antes de propor qualquer horário aos visitantes.
-- **Agendamento dinâmico e contextualizado**: Você pode informar ao chat exatamente que tipo de reuniões deseja receber e quais perguntas fazer. A IA adapta a conversa com base nas suas instruções.
-- **Convites automáticos de calendário**: Assim que a reserva é confirmada, o chat agenda automaticamente a reunião no seu Google Calendar e envia ao visitante um convite com um link de cancelamento.
-- **Geração de leads sem esforço**: Quando um visitante agenda uma reunião, ele é salvo automaticamente como lead com seus dados de contato no seu banco de dados, proporcionando um pipeline estruturado.
-- **Gerenciamento instantâneo de cancelamentos**: Tanto você quanto seus visitantes podem cancelar reuniões com facilidade. Os visitantes podem solicitar o cancelamento diretamente no chat e você pode gerenciar todas as próximas reuniões no painel.
+- **Zero atrito no agendamento**: Visitantes podem agendar uma reunião instantaneamente dentro do fluxo da conversa. Sem necessidade de clicar em links externos, se cadastrar em serviços ou deixar seu site.
+- **Formulários de qualificação integrados**: Conecte um formulário de agendamento conversacional para qualificar leads, coletar requisitos do projeto e recolher horários preferidos de reunião antes de agendar.
+- **Sempre sincronizado**: O chat verifica os horários ocupados do seu calendário em tempo real antes de propor qualquer horário aos visitantes.
+- **Agendamento dinâmico e sensível ao contexto**: Você pode dizer ao chat exatamente que tipo de reuniões deseja hospedar e quais perguntas fazer. A IA adapta a conversa com base em suas instruções.
+- **Convites de calendário automáticos**: Uma vez confirmada a reserva, o chat agenda automaticamente a reunião no seu Google Calendar e envia um convite de calendário com um link de cancelamento ao visitante.
+- **Geração de leads sem esforço**: Quando um visitante agenda uma reunião, ele é automaticamente salvo como lead com seus detalhes de contato no seu banco de dados, fornecendo um pipeline estruturado.
+- **Gerenciamento fácil de cancelamentos**: Tanto você quanto seus visitantes podem cancelar reuniões com facilidade. Visitantes podem solicitar um cancelamento diretamente pelo chat e você pode gerenciar todas as reuniões futuras no seu painel.
 
 ---
 
 ## Captura e sincronização de contatos
 
-A cada reunião agendada por um visitante, o Attlas Chat captura automaticamente seus dados para ajudar você a construir seu pipeline de leads:
+Toda vez que um visitante agenda uma reunião, o Attlas Chat captura automaticamente seus detalhes para ajudá-lo a construir seu pipeline de leads:
 
-![Captura de contatos no Attlas](/images/calendar_4.webp)
+![Captura de contato no Attlas](/images/calendar_4.webp)
 
-- **Credenciais obrigatórias**: O assistente sempre coleta, no mínimo, o email e o nome do visitante antes de finalizar qualquer compromisso.
-- **Banco de dados de leads**: As informações coletadas do visitante (nome, sobrenome, email, número de telefone se exigido e contexto/observações da conversa) são automaticamente salvas ou atualizadas no banco de dados do seu workspace.
-- **Painel de contatos**: Todos os leads capturados por meio da integração com o calendário são agrupados e podem ser visualizados em um só lugar, no painel, em [Contatos](https://attlas.so/contacts).
+- **Credenciais obrigatórias**: O assistente sempre coleta no mínimo o email e nome do visitante antes de finalizar qualquer agendamento.
+- **Respostas do formulário nas notas do evento**: Todas as respostas de qualificação coletadas pelo seu formulário de agendamento conectado são salvas no registro do contato no seu CRM e incluídas na descrição do evento do Google Calendar.
+- **Banco de dados de leads**: As informações do visitante coletadas (primeiro nome, sobrenome, email, número de telefone se necessário e contexto/notas da conversa) são automaticamente salvas ou atualizadas no banco de dados do seu espaço de trabalho.
+- **Painel de contatos**: Todos os leads capturados através da sua integração de calendário são agrupados e visíveis em um só lugar no seu painel, na seção [Contatos](https://attlas.so/contacts).
 
 ---
 
 ## Como funciona
 
-Veja como o sistema orquestra uma experiência de agendamento perfeita:
+Veja como o sistema orquestra uma experiência de agendamento fluida:
 
-1. **Verificando a disponibilidade**: O visitante solicita agendar uma reunião. O Attlas Chat executa instantaneamente uma verificação em segundo plano dos horários ocupados no Google Calendar e das suas horas de trabalho personalizadas.
-2. **Coletando detalhes**: O chat reúne o nome do visitante, o endereço de email e quaisquer outras informações que você tenha solicitado (como tamanho da empresa ou objetivos do projeto).
-3. **Agendando o evento**: A IA reserva a reunião. Nos bastidores:
-   - Um evento é criado no seu Google Calendar.
+1. **Qualificação através do seu formulário de agendamento**: Quando um visitante solicita uma reunião, o chat inicia o seu formulário de agendamento conectado. Ele pergunta as informações necessárias, o tipo de agendamento (a partir da primeira etapa de escolha do formulário) e as preferências de reunião.
+2. **Verificando disponibilidade**: O Attlas Chat executa instantaneamente uma verificação em segundo plano contra os horários ocupados do seu Google Calendar e seus horários de trabalho personalizados. Se o visitante selecionou uma data e horário preferidos no formulário, a IA verifica esse horário primeiro.
+3. **Agendando o evento**: A IA confirma a reunião. Nos bastidores:
+   - Um evento de calendário é criado no seu Google Calendar com todas as respostas do visitante nas notas.
    - Um convite de calendário é enviado para a caixa de entrada do visitante.
-   - Os dados do visitante são salvos no seu banco de dados como um novo lead.
-4. **Exibindo a confirmação**: Um cartão de reserva visual e limpo aparece na interface de chat confirmando o horário e a data da reunião.
+   - Os detalhes do visitante são salvos no seu banco de dados como um novo lead.
+4. **Exibindo a confirmação**: Um cartão visual de reserva limpo aparece na interface do chat confirmando o horário e data da reunião.
 
 ---
 
@@ -52,39 +54,45 @@ Veja como o sistema orquestra uma experiência de agendamento perfeita:
 
 Começar é simples e leva menos de dois minutos.
 
-### **1. Conecte seu Google Calendar**
+### 1. Conecte seu Google Calendar
 
-1. Navegue até o painel de **Configurações**.
-2. Selecione a aba **Integrações**.
-3. Encontre o card **Google Calendar** e clique em **Conectar**.
-4. Faça login na sua conta Google e conceda as permissões necessárias para gerenciar seus eventos de calendário.
-5. Selecione em qual calendário você deseja que seu chat agende eventos (por exemplo, o calendário do seu email principal).
+Você pode conectar seu Google Calendar de dois lugares convenientes:
+
+- **A partir de Configurações**: Navegue para **Configurações** > **Integrações**, encontre o cartão **Google Calendar** e clique em **Conectar**.
+- **A partir do Editor de formulários**: Na seção **Após enviar** de qualquer formulário, clique em **Conectar** na linha do Google Calendar. Você autorizará o Google e retornará diretamente ao editor do formulário.
+
+Faça login na sua conta Google, conceda as permissões necessárias para gerenciar seus eventos de calendário e selecione qual calendário deseja que seu chat agende os eventos.
 
 ---
 
 ### 2. Defina sua disponibilidade e regras
 
-Configure suas preferências de agendamento diretamente no painel. Todas as alterações são salvas automaticamente:
+Configure suas preferências de agendamento diretamente no seu painel:
 
 ![Configurações do Google Calendar](/images/calendar_1.webp)
 
-- **Fuso horário**: Defina o fuso horário de operação.
-- **Tipos de compromisso**: Liste os tipos de eventos ou tópicos (por exemplo, Ligação de Descoberta, Demonstração do Produto) disponíveis para os visitantes escolherem.
-- **Contexto do agendamento**: Descreva o tipo de reunião para o chat. Por exemplo: _"Esta é uma ligação de descoberta de 30 minutos. Pergunte ao visitante o site da empresa e qual é o principal desafio que ele está enfrentando."_
-- **Duração da reunião**: Escolha a duração dos horários (por exemplo, 15, 30, 45, 60 ou 90 minutos).
-- **Aviso prévio mínimo**: Evite surpresas de última hora definindo um período mínimo de antecedência (por exemplo, sem reservas com menos de 24 horas de antecedência).
-- **Exigir número de telefone**: Ative esta opção se quiser tornar o número de telefone obrigatório para todas as reservas.
+- **Formulário de agendamento**: Selecione qual formulário conversacional serve como fluxo de agendamento para este chat ou clique em **Novo** para criar instantaneamente um formulário de agendamento pronto para uso com primeiro nome, email e data preferida com horário.
+- **Tipos de agendamento**: Gerenciados diretamente como o primeiro bloco **Escolha** no seu formulário de agendamento conectado (como "Chamada de Descoberta", "Demo de Produto" ou "Consultoria de Suporte"). Os visitantes selecionam o tipo de agendamento no chat.
+- **Fuso horário**: Defina seu fuso horário de operação.
+- **Contexto do agendamento**: Descreva o tipo de reunião ao chat. Por exemplo: _"Esta é uma chamada de descoberta de 30 minutos. Pergunte ao visitante o site da empresa e qual é o principal desafio que enfrentam."_
+- **Duração da reunião**: Escolha as durações dos horários (ex: 15, 30, 45, 60 ou 90 minutos).
+- **Aviso mínimo**: Evite surpresas de última hora definindo um período mínimo de antecedência (ex: sem agendamentos com menos de 24 horas de antecedência).
+- **Exigir número de telefone**: Habilite esta opção se deseja tornar o número de telefone obrigatório para todos os agendamentos.
 
 ![Configurações de disponibilidade do Google Calendar](/images/calendar_2.webp)
 
-- **Horário semanal**: Escolha os dias da semana e horários em que você está disponível para reuniões.
+- **Agenda semanal**: Escolha os dias da semana e os horários em que você está disponível para se reunir.
+
+<Tip>
+  No seu formulário conectado, habilite **Incluir horário** no campo **Data preferida**. Isso permite que os visitantes selecionem o horário de reunião preferido diretamente da barra do chat, permitindo que o calendário verifique a disponibilidade sem uma rodada extra de conversa.
+</Tip>
 
 ---
 
 ### 3. Gerenciando compromissos
 
-![Próximos compromissos](/images/calendar_3.webp)
+![Compromissos futuros](/images/calendar_3.webp)
 
-- **Visualizar próximas reuniões**: Você pode ver todos os compromissos futuros confirmados, dados dos visitantes e horários agendados diretamente na seção **Compromissos** das configurações.
-- **Cancelar reuniões**: Precisa reagendar ou cancelar? Clique em **Cancelar** ao lado de qualquer reunião no painel. O sistema removerá automaticamente o evento do Google Calendar, notificará o visitante e atualizará seus registros.
-- **Cancelamentos iniciados pelo visitante**: Se um visitante retornar ao chat e solicitar o cancelamento da reunião, o Attlas Chat pedirá o endereço de email dele, verificará o evento agendado e o cancelará instantaneamente.
+- **Ver compromissos futuros**: Você pode visualizar todos os agendamentos futuros confirmados, detalhes do visitante e horários agendados diretamente na seção **Compromissos** nas suas configurações.
+- **Cancelar compromissos**: Precisa reagendar ou cancelar? Clique em **Cancelar** ao lado de qualquer reunião no seu painel. O sistema removerá automaticamente do seu Google Calendar, notificará o visitante e atualizará seus registros.
+- **Cancelamentos iniciados pelo visitante**: Se um visitante retornar ao chat e solicitar o cancelamento de sua reunião, o Attlas Chat solicitará o endereço de email, verificará o evento agendado e o cancelará instantaneamente para ele.

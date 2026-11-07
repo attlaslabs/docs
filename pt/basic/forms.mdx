@@ -1,23 +1,23 @@
 ---
 title: "Formulários"
 sidebarTitle: "Formulários"
-description: "Crie fluxos de perguntas interativos em várias etapas no seu chat para qualificar visitantes, capturar leads e acompanhar taxas de conclusão."
+description: "Crie fluxos interativos de perguntas em várias etapas no seu chat para qualificar visitantes, capturar leads e acompanhar as taxas de conclusão."
 tag: "New"
 ---
 
-Formulários transformam a coleta de dados em uma conversa natural. Em vez de enviar os visitantes para uma página externa ou mostrar um formulário longo estático, seu chat faz as perguntas uma de cada vez. Os visitantes tocam nas opções ou respondem diretamente na barra do chat.
+Os formulários transformam a coleta de dados em uma conversa natural. Em vez de enviar os visitantes para uma página externa ou exibir um formulário estático longo, seu chat faz as perguntas uma de cada vez. Os visitantes tocam nas opções ou respondem diretamente na barra do chat.
 
-Cada resposta é salva, seu CRM é atualizado instantaneamente e você pode acompanhar os abandonos etapa por etapa em um funil integrado.
+Todas as respostas são salvas, seu CRM é atualizado instantaneamente e você pode acompanhar os abandonos passo a passo em um funil integrado.
 
 ---
 
-## Acessando os Formulários
+## Acessando os formulários
 
 <Check>
-  Para abrir seus formulários, selecione seu chat no painel e clique na aba **<kbd>Formulários</kbd>** na barra lateral esquerda.
+  Para abrir seus formulários, selecione o chat no painel e clique na aba **<kbd>Forms</kbd>** na barra lateral esquerda.
 </Check>
 
-Nesta página, você pode criar novos formulários, editar os existentes, verificar quantas perguntas cada formulário tem e inspecionar seus números de conversão.
+Nesta página, você pode criar novos formulários, editar os existentes, verificar quantas perguntas cada formulário possui e analisar os números de conversão.
 
 ---
 
@@ -25,18 +25,18 @@ Nesta página, você pode criar novos formulários, editar os existentes, verifi
 
 ![form-builder](/images/form.webp)
 
-Clique em **<kbd>Criar</kbd>** no cabeçalho superior para iniciar um novo formulário.
+Clique em **<kbd>Create</kbd>** no cabeçalho superior para iniciar um novo formulário.
 
-O Attlas utiliza um editor no estilo de documento. Você escreve seu formulário como se fosse um documento de texto, sem nós complexos de fluxograma:
+O Attlas usa um editor estilo documento. Você escreve seu formulário como um documento de texto, sem nós complexos de fluxograma:
 
 - **Digite texto simples** para fazer o chat falar. Cada parágrafo se torna um balão de chat individual.
 - **Digite `/`** para inserir perguntas, opções, mídia ou campos de contato.
-- **Arraste os blocos** usando a alça à esquerda para reordenar sua sequência.
-- **Pré-visualize em tempo real**: o painel de pré-visualização à direita executa seu formulário em um chat interativo enquanto você edita.
-- **Salve seu trabalho**: clique em **<kbd>Salvar</kbd>** no canto superior direito quando estiver pronto para publicar as alterações.
+- **Arraste os blocos** usando a alça à esquerda para reorganizar a sequência.
+- **Pré-visualização em tempo real**: o painel de visualização à direita executa o formulário em um chat interativo enquanto você edita.
+- **Salve o seu trabalho**: clique em **<kbd>Save</kbd>** no canto superior direito quando estiver pronto para publicar as alterações.
 
 <Tip>
-  Mantenha suas perguntas em tom de conversa e coloque os campos de contato no final. Os visitantes convertem melhor quando respondem primeiro a perguntas de qualificação simples.
+  Mantenha as perguntas em tom de conversa e coloque os campos de contato no final. Os visitantes convertem melhor quando respondem primeiro a perguntas simples de qualificação.
 </Tip>
 
 ---
@@ -49,9 +49,9 @@ Digite `/` em qualquer lugar do editor para abrir o menu de blocos:
 
 | Bloco | Comando | Descrição |
 | :--- | :--- | :--- |
-| **Mensagem** | Texto simples | Texto comum exibido em um balão de chat. Suporta negrito, itálico, links e emojis. |
+| **Mensagem** | Texto simples | Texto normal exibido em um balão de chat. Suporta negrito, itálico, links e emojis. |
 | **Imagem** | `/image` | Uma imagem exibida dentro de um balão de chat. |
-| **Vídeo** | `/video` | Um vídeo curto, silencioso e em looping exibido dentro de um balão de chat. |
+| **Vídeo** | `/video` | Um vídeo curto, silenciado e em loop exibido dentro de um balão de chat. |
 
 ### Respostas do visitante
 
@@ -59,112 +59,157 @@ Quando o formulário chega a um bloco de resposta, a barra de entrada do chat se
 
 | Bloco | Comando | Modo de entrada | Validação |
 | :--- | :--- | :--- | :--- |
-| **Escolha** | `/choice` | Opções em botões abaixo da pergunta. | Selecione uma opção. Você também pode ativar **Várias respostas** nas configurações para seleção múltipla. |
-| **Caixas de seleção** | `/checkboxes` | Opções com caixas de seleção abaixo da pergunta. | Selecione uma ou mais opções e toque em **Continuar**. |
-| **Texto** | `/text` | Entrada de texto padrão. | Texto não vazio com comprimento máximo opcional. Suporta ditado por voz em dispositivos móveis. |
+| **Escolha** | `/choice` | Opções em botões abaixo da pergunta. | Selecionar uma opção. Você também pode ativar **Várias respostas** nas configurações para seleção múltipla. |
+| **Caixas de seleção** | `/checkboxes` | Opções em caixa de seleção abaixo da pergunta. | Selecione uma ou mais opções e então toque em **Continuar**. |
+| **Texto** | `/text` | Entrada de texto padrão. | Texto não vazio com comprimento máximo opcional. Suporta ditado por voz no celular. |
 | **Número** | `/number` | Teclado numérico. | Apenas números, com limites mínimo e máximo opcionais. |
-| **Link** | `/url` | Teclado para URL. | Endereço de site válido (`https://` adicionado automaticamente se estiver faltando). |
-| **Período** | `/period` | Seletor de intervalo de datas. | Seletor de data inicial e final. |
-| **Enviar um arquivo** | `/file` | Botão de anexo de arquivo. | Fotos ou documentos PDF de até 20 MB. Ative **Vários arquivos (máx. 5)** para envios múltiplos. Requer o plano Pro. |
+| **Link** | `/url` | Teclado de URL. | Endereço de site válido (`https://` adicionado automaticamente se estiver faltando). |
+| **Período** | `/period` | Seletor de intervalo de datas. | Seletores de data de início e data de término. Ative **Apenas datas futuras** para impedir a seleção de datas passadas. Abrange datas de calendário completas sem horários específicos. |
+| **Enviar um arquivo** | `/file` | Botão de anexar arquivo. | Fotos ou documentos PDF de até 20 MB. Ative **Vários arquivos (máx. 5)** para múltiplos envios. Requer o plano Pro. |
 
 ### Campos de contato
 
-Os campos de contato capturam os detalhes do visitante e qualificam leads em seu CRM. Cada campo de contato pode aparecer uma vez por formulário:
+Os campos de contato capturam os detalhes do visitante e qualificam leads no CRM. Cada campo de contato pode aparecer uma vez por formulário:
 
 | Bloco | Comando | Descrição |
 | :--- | :--- | :--- |
 | **Nome** | `/firstname` | Captura o nome do visitante com preenchimento automático do navegador. |
 | **Sobrenome** | `/lastname` | Captura o sobrenome do visitante. |
-| **Email** | `/email` | Captura e valida um endereço de e-mail. |
+| **Email** | `/email` | Captura e valida um endereço de email. |
 | **Telefone** | `/phone` | Entrada de telefone internacional com seletor de código de país. |
 | **WhatsApp** | `/whatsapp` | Entrada de telefone pré-preenchida com o país detectado do visitante. |
-| **Data preferida** | `/schedule` | Seletor de data para preferências de reunião ou datas alvo. |
+| **Data preferida** | `/schedule` | Seletor de datas para preferências de reunião ou datas-alvo. Ative **Incluir horário** nas configurações da etapa para permitir que os visitantes escolham tanto a data quanto um horário exato. |
+
+<Tip>
+  Ao usar **Data preferida** com um calendário de reservas conectado, ative **Incluir horário**. Isso muda a entrada para um seletor de data e hora no fuso horário local do visitante, permitindo que o calendário verifique o horário imediatamente.
+</Tip>
 
 <Warning>
-  Um formulário precisa de pelo menos um campo de contato para criar um lead em seu CRM. Se você fizer apenas perguntas de escolha, caixas de seleção ou texto, as respostas são armazenadas no histórico da conversa, mas nenhum cartão de contato será criado.
+  Um formulário precisa de pelo menos um campo de contato para criar um lead no seu CRM. Se você fizer apenas perguntas de escolha, caixas de seleção ou texto, as respostas são armazenadas no histórico da conversa, mas nenhum cartão de contato é criado.
 </Warning>
 
 ---
 
-## Mensagem de agradecimento e redirecionamento
+## Mensagem de agradecimento e ações após o envio
 
-O último bloco no seu editor é a mensagem de agradecimento. Esta mensagem é exibida automaticamente quando um visitante conclui o formulário.
+O último bloco no editor é a mensagem de agradecimento e suas configurações **After submit**.
 
-Você pode personalizar essa mensagem final digitando `@` para citar qualquer resposta anterior:
+### Personalizando a mensagem de agradecimento
+
+Esta mensagem é exibida automaticamente quando um visitante conclui o formulário. Você pode personalizar esta mensagem final digitando `@` para citar qualquer resposta anterior:
 
 ```text
-Obrigado, @firstname! Recebemos sua solicitação de @choice e entraremos em contato pelo WhatsApp em @whatsapp.
+Thank you, @firstname! We received your request for @choice and will reach out via WhatsApp at @whatsapp.
 ```
 
-Se deixada em branco, o Attlas exibe uma mensagem de confirmação padrão no idioma do visitante.
-
-### Redirecionamento automático
-
-Você pode redirecionar os visitantes para um endereço externo (como página de pagamento, agendamento de calendário ou seu site principal) após a conclusão do formulário:
-
-1. Clique no bloco final na parte inferior do editor de formulário.
-2. Insira um endereço completo (`https://...`) no campo **URL de redirecionamento**.
-
-Após o envio, o chat exibe sua mensagem de agradecimento e um link **Continuar**. A página redireciona automaticamente após 3 segundos. Em widgets incorporados e iframes, os visitantes clicam em **Continuar** para abrir o link na janela principal.
+Se deixado vazio, o Attlas exibe uma mensagem de confirmação padrão no idioma do visitante.
 
 ---
 
-## Como os visitantes vivenciam seu formulário
+### Configurações do After submit
+
+Expanda a seção **After submit** na parte inferior do editor de formulários para configurar o que acontece quando um visitante conclui o formulário:
+
+#### 1. Agendamento pelo Google Calendar
+
+Você pode oferecer agendamento pelo calendário imediatamente após o formulário:
+
+- **Conecte sua conta**: Se o Google Calendar ainda não estiver vinculado, clique em **Connect**. O Attlas redireciona para a autorização do Google e retorna você diretamente ao editor de formulários.
+- **Propor um compromisso**: Ative o interruptor do Google Calendar. Quando ativo, ao concluir o formulário, será oferecida a ação **"Book a time slot"** em vez de um redirecionamento externo.
+- **Tipos de compromisso e notas**: A primeira etapa de escolha no seu formulário define automaticamente os tipos de compromisso (o título do evento), e as respostas e os detalhes de contato do visitante são anexados ao evento do calendário.
+- **Configurar disponibilidade**: Clique em **Settings** para abrir a agenda do calendário, a duração do horário, o aviso mínimo e o fuso horário sem sair do editor de formulários.
+
+<Info>
+  O editor exibe avisos para ajudar você a ajustar o fluxo: se o seu formulário incluir uma **Data preferida** sem horário, ou usar um intervalo de **Período**, um aviso âmbar lembra que o horário exato da reunião ainda será confirmado com o visitante.
+</Info>
+
+#### 2. Redirecionamento automático
+
+Redirecione os visitantes para uma URL externa (como uma página de pagamento ou sua página inicial) após concluírem o formulário:
+
+1. Clique em **Redirect** na seção After submit.
+2. Insira um endereço completo (`https://...`).
+
+Após o envio, o chat exibe sua mensagem de agradecimento e um link **Continue**. A página redireciona automaticamente após 3 segundos. Em widgets incorporados e iframes, os visitantes tocam em **Continue** para abrir o link na janela pai.
+
+#### 3. Notificações de lead (Email e WhatsApp)
+
+Receba notificações instantâneas sempre que alguém enviar o formulário:
+
+- **Email**: Envie os envios para o email da sua conta ou adicione endereços personalizados da equipe.
+- **WhatsApp**: Envie mensagens de notificação instantânea diretamente para números do WhatsApp.
+- Múltiplos destinos de notificação são suportados nos planos Pro e Enterprise.
+
+#### 4. Entrega via webhook
+
+Envie dados estruturados de leads para o seu backend ou ferramentas de automação:
+
+- Ative a chave **Webhook** para habilitar ou desabilitar o envio do webhook especificamente para este formulário.
+- Clique em **Connect** ou **Edit** para configurar a URL de destino e o segredo de assinatura sem sair do editor.
+- Cada conclusão entrega um evento `form_completed` contendo todas as respostas e os metadados de contato.
+
+---
+
+## Como os visitantes vivenciam o formulário
 
 O formulário é executado diretamente dentro da interface do chat:
 
-1. **Etapa por etapa**: O chat faz uma pergunta por vez.
-2. **Entrada sensível ao contexto**: Para entradas de telefone, data ou texto, a barra de entrada do chat exibe um selo dedicado (como "Seu WhatsApp" ou "Data preferida") e configura o teclado móvel correto.
-3. **Perguntas paralelas**: Os visitantes podem clicar no ícone **<kbd>×</kbd>** no selo de entrada para pausar o formulário e fazer uma pergunta. O chat responde usando sua base de conhecimento e, em seguida, retoma o formulário na etapa atual.
-4. **Opção de saída**: Abaixo das perguntas de escolha ou de caixas de seleção, os visitantes podem tocar em **"Agora não"** para sair do fluxo do formulário sem interromper a conversa.
+1. **Passo a passo**: O chat faz uma pergunta por vez.
+2. **Entrada sensível ao contexto**: Para entradas de telefone, data ou texto, a barra de entrada do chat exibe um selo dedicado (como "Your WhatsApp" ou "Preferred date") e configura o teclado móvel correto. Quando **Incluir horário** está ativado em uma data, o campo abre um seletor nativo de data e hora com o deslocamento do fuso horário local do visitante.
+3. **Perguntas durante o preenchimento**: Os visitantes podem fazer perguntas a qualquer momento durante o formulário, seja tocando no ícone **<kbd>×</kbd>** no selo de entrada ou digitando a pergunta diretamente na barra do chat. As entradas de linha única detectam automaticamente perguntas naturais, enquanto campos de texto abertos usam análise de intenção por IA para distinguir perguntas de respostas. O assistente responde usando sua base de conhecimento e, em seguida, retoma imediatamente o formulário na etapa atual.
+4. **Opção de saída**: Em perguntas de escolha ou caixas de seleção, os visitantes podem tocar em **"Not now"** para sair do fluxo do formulário sem interromper a conversa.
 
 ---
 
-## Conectando seu formulário
+## Conectando o seu formulário
 
-Você pode acionar um formulário através de quatro caminhos diferentes:
+Você pode acionar um formulário através de cinco caminhos diferentes:
 
 ### 1. Gatilhos
 
-Adicione um gatilho **Formulário** na aba **Gatilhos** do seu chat. Selecione seu formulário no menu suspenso. Ele aparece como um botão interativo no menu do chat.
+Adicione um gatilho **Form** na aba **Triggers** do seu chat. Selecione o formulário no menu suspenso. Ele aparece como um botão interativo no menu do chat.
 
-### 2. Campanhas (Lançar na chegada)
+### 2. Campanhas (Lançar ao chegar)
 
-Em [Campanhas](/pt/pro/campaigns), selecione o canal da sua campanha e defina **Lançar na chegada** para o gatilho do seu formulário. Quando os visitantes clicam no seu anúncio ou link de campanha, o chat abre com o formulário já ativo, sem a necessidade de um clique inicial.
+Em [Campanhas](/pt/pro/campaigns), selecione o canal da sua campanha e defina **Launch on arrival** para o gatilho do formulário. Quando os visitantes clicam no seu anúncio ou link da campanha, o chat abre com o formulário já ativo, sem exigir um clique inicial.
 
 <Card title="Campanhas" icon="bullhorn" horizontal href="/pt/pro/campaigns">
-  Saiba como criar telas de boas-vindas dedicadas para anúncios pagos com títulos personalizados e lançamento automático do formulário.
+  Aprenda a criar telas de boas-vindas dedicadas para anúncios pagos com títulos personalizados e lançamento automático de formulários.
 </Card>
 
 ### 3. Objetivo do chat (Capturar leads)
 
-Em **Ações** > **Objetivo**, selecione **Capturar leads**. O Attlas conecta seu objetivo de lead diretamente a um formulário. Quando a conversa atinge a captura de leads, o assistente inicia o formulário e preenche automaticamente quaisquer detalhes que o visitante já tenha mencionado.
+Em **Actions** > **Goal**, selecione **Capture leads**. O Attlas conecta seu objetivo de lead diretamente a um formulário. Quando a conversa chega à captura de leads, o assistente inicia o formulário e preenche automaticamente quaisquer detalhes que o visitante já mencionou.
 
 ### 4. Link direto
 
-Compartilhe um link com o parâmetro `?form=<slug>` para abrir seu chat diretamente em um formulário específico.
+Compartilhe um link com o parâmetro `?form=<slug>` para abrir o chat diretamente em um formulário específico.
+
+### 5. Fluxo de agendamento pelo Google Calendar
+
+Vincule este formulário ao Google Calendar, seja pela linha **Google Calendar** em **After submit** ou em **Settings** > **Integrations** > **Google Calendar**. Quando um visitante pede para agendar uma reunião, o assistente inicia este formulário para coletar respostas de qualificação e detalhes de contato antes de confirmar o encontro.
 
 ---
 
 ## Acompanhamento de desempenho (Funil)
 
-Na página de lista **Formulários**, clique no **ícone de gráfico** ao lado de qualquer formulário para expandir seu funil de conversão.
+Na página de lista de **Forms**, clique no **ícone de gráfico** ao lado de qualquer formulário para expandir o funil de conversão.
 
-O funil rastreia dados dos últimos 30 dias:
+O funil acompanha os dados dos últimos 30 dias:
 
-- **Pontos de partida**: Mostra de onde os visitantes vieram, incluindo visitas de [campanhas](/pt/pro/campaigns) de anúncios e cliques em gatilhos do menu.
-- **Conclusão de etapas**: Exibe o número de visitantes que responderam a cada etapa, juntamente com a taxa de retenção em relação à etapa anterior.
-- **Leads gerados**: O número total de contatos completos coletados por este formulário.
+- **Pontos de partida**: Mostra de onde os visitantes vieram, incluindo visitas de anúncios [campanhas](/pt/pro/campaigns) e cliques em gatilhos do menu.
+- **Conclusão de etapas**: Exibe o número de visitantes que responderam a cada etapa, juntamente com a taxa de retenção em comparação com a etapa anterior.
+- **Leads gerados**: O número total de contatos concluídos coletados por este formulário.
 
 <Info>
-  Conversas de teste internas de membros do espaço de trabalho e pré-visualizações do editor são excluídas das métricas do funil.
+  Conversas de teste internas de membros do espaço de trabalho e visualizações do editor são excluídas das métricas do funil.
 </Info>
 
 ---
 
 ## Coleta de dados e integrações
 
-- **CRM**: Os detalhes enviados aparecem imediatamente na sua aba **<kbd>CRM</kbd>**, com todas as respostas personalizadas salvas no registro do contato.
-- **Webhooks**: A conclusão de um formulário despacha uma carga útil de webhook `form_completed` contendo todas as respostas e informações de contato.
-- **Meta CAPI**: Quando a API de Conversões da Meta está configurada, a conclusão de um formulário envia um evento de `Lead` do lado do servidor para rastreamento de anúncios.
-- **Traduções automáticas**: O texto do formulário é traduzido automaticamente para todos os 13 idiomas suportados, para que os visitantes vejam as perguntas em seu idioma preferido.
+- **CRM**: Os detalhes enviados aparecem imediatamente na sua aba **<kbd>CRM</kbd>**, com todas as respostas personalizadas salvas no registro de contato.
+- **Webhooks**: Concluir um formulário dispara um payload de webhook `form_completed` contendo todas as respostas e informações de contato.
+- **Meta CAPI**: Quando a API de Conversões do Meta está configurada, concluir um formulário envia um evento `Lead` do lado do servidor para rastreamento de anúncios.
+- **Traduções automáticas**: O texto do formulário é traduzido automaticamente para todos os 13 idiomas suportados, para que os visitantes vejam as perguntas no idioma de sua preferência.
