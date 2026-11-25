@@ -35,6 +35,14 @@ Le lien direct vous permet de partager une version pleine page de votre chat. Vo
 
 Copiez simplement le lien public généré depuis votre tableau de bord et partagez-le avec votre audience.
 
+Pour ouvrir le chat sur une question ou un formulaire, ajoutez l'un de ces paramètres au lien :
+
+| Ajoutez | Le chat s'ouvre sur |
+| :-- | :-- |
+| `?trigger=TRIGGER_ID` | Un de vos déclencheurs de type question |
+| `?q=Combien%20co%C3%BBte%20une%20s%C3%A9ance%20%3F` | Votre propre question (encodée pour une URL) |
+| `?form=FORM_ID` | Un de vos formulaires |
+
 ---
 
 ## Scan & Chat (Code QR)
@@ -73,6 +81,7 @@ Basculez entre les modes en haut du panneau. Cliquez sur **Obtenir le code** pou
 | **Hauteur** | Standard | Hauteur du chat sur votre page, en pixels (minimum 300). |
 | **Texte du bouton** | Popup | Le libellé du bouton que nous générons pour vous. |
 | **Largeur** | Popup | Largeur de la fenêtre popup, en pixels (minimum 320, par défaut 440). |
+| **À l'ouverture** | Bulle, Popup | Pose une question ou lance un formulaire quand le visiteur ouvre le chat. |
 
 ### Standard
 
@@ -137,6 +146,47 @@ Attlas.close("YOUR_CHAT_ID");
 ```
 
 Le panneau remplit automatiquement votre ID de chat, le texte du bouton et la largeur pour vous.
+
+### Ouvrir sur une question ou un formulaire
+
+Dans **À l'ouverture**, choisissez ce que fait le chat quand un visiteur l'ouvre :
+
+| Choix | Ce que voit le visiteur |
+| :-- | :-- |
+| **Rien** | L'écran d'accueil de votre chat. |
+| **Poser une question** | La question s'affiche comme son message, et l'IA y répond. |
+| **Lancer un formulaire** | Le formulaire choisi, à partir de sa première question. |
+
+Pour **Poser une question**, choisissez un onglet :
+
+- **Déclencheur** : un de vos déclencheurs de type question. Le visiteur le reçoit dans sa langue, il compte dans les clics du déclencheur, et le code suit vos modifications de la question.
+- **Personnalisé** : la question que vous tapez, jusqu'à 500 caractères.
+
+Le panneau ajoute votre choix au code :
+
+```html
+<!-- Bulle : sur le script -->
+<script src="https://attlas.so/embed.js" id="YOUR_CHAT_ID" data-question="Combien coûte une séance ?" async></script>
+
+<!-- Popup : sur chaque bouton, pour en avoir plusieurs sur une page -->
+<button data-attlas-open="YOUR_CHAT_ID" data-attlas-trigger="TRIGGER_ID">Nos tarifs</button>
+<button data-attlas-open="YOUR_CHAT_ID" data-attlas-form="FORM_ID">Demander un devis</button>
+
+<!-- Lien pour les constructeurs de site -->
+<a href="#attlas-open=YOUR_CHAT_ID&form=FORM_ID">Demander un devis</a>
+```
+
+```js
+Attlas.open("YOUR_CHAT_ID", { question: "Vous livrez à Lyon ?" });
+```
+
+<Info>
+  Le chat pose la question une seule fois par conversation. Un visiteur qui ferme la bulle, la rouvre ou change de page garde sa conversation et ne voit pas la question deux fois.
+</Info>
+
+<Note>
+  Le mode Standard n'a pas d'option **À l'ouverture**. Son chat se charge avec votre page, avant que quiconque y touche : une question consommerait un message à chaque affichage de la page.
+</Note>
 
 ### Liste blanche de domaines
 

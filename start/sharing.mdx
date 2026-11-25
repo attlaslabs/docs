@@ -35,6 +35,14 @@ The direct link lets you share a full-page version of your chat. You can use it 
 
 Simply copy the generated public link from your dashboard and share it with your audience.
 
+To open the chat on a question or a form, add one of these to the link:
+
+| Add | The chat opens on |
+| :-- | :-- |
+| `?trigger=TRIGGER_ID` | One of your question triggers |
+| `?q=How%20much%20is%20a%20session%3F` | Your own question (URL-encoded) |
+| `?form=FORM_ID` | One of your forms |
+
 ---
 
 ## Scan & Chat (QR Code)
@@ -73,6 +81,7 @@ Switch between modes at the top of the panel. Click **Get the code** to see the 
 | **Height** | Standard | Height of the chat on your page, in pixels (minimum 300). |
 | **Button text** | Popup | The label of the button we generate for you. |
 | **Width** | Popup | Width of the popup window, in pixels (minimum 320, default 440). |
+| **On opening** | Bubble, Popup | Ask a question or start a form when the visitor opens the chat. |
 
 ### Standard
 
@@ -137,6 +146,47 @@ Attlas.close("YOUR_CHAT_ID");
 ```
 
 The panel fills in your chat ID, button text and width for you.
+
+### Open with a question or a form
+
+Under **On opening**, choose what the chat does when a visitor opens it:
+
+| Choice | What the visitor sees |
+| :-- | :-- |
+| **Nothing** | Your chat's home screen. |
+| **Ask a question** | The question shows up as their message, and the AI answers it. |
+| **Start a form** | The form you picked, from its first question. |
+
+For **Ask a question**, pick a tab:
+
+- **Trigger**: one of your question triggers. Visitors get it in their language, it counts in the trigger's clicks, and the code follows your edits to the question.
+- **Custom**: any question you type, up to 500 characters.
+
+The panel adds your choice to the code:
+
+```html
+<!-- Bubble: on the script -->
+<script src="https://attlas.so/embed.js" id="YOUR_CHAT_ID" data-question="How much is a session?" async></script>
+
+<!-- Popup: on each button, so one page can hold several -->
+<button data-attlas-open="YOUR_CHAT_ID" data-attlas-trigger="TRIGGER_ID">Our prices</button>
+<button data-attlas-open="YOUR_CHAT_ID" data-attlas-form="FORM_ID">Get a quote</button>
+
+<!-- Link for site builders -->
+<a href="#attlas-open=YOUR_CHAT_ID&form=FORM_ID">Get a quote</a>
+```
+
+```js
+Attlas.open("YOUR_CHAT_ID", { question: "Do you deliver to Lyon?" });
+```
+
+<Info>
+  The chat asks the question once per conversation. A visitor who closes the bubble, reopens it or moves to another page keeps the conversation and won't see the question twice.
+</Info>
+
+<Note>
+  Standard mode has no **On opening** option. Its chat loads with your page before anyone touches it, so a question would use a message on every page view.
+</Note>
 
 ### Domain whitelisting
 

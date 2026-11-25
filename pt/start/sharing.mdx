@@ -35,6 +35,14 @@ O link direto permite compartilhar uma versão de página inteira do seu chat. V
 
 Basta copiar o link público gerado no seu painel e compartilhá-lo com seu público.
 
+Para abrir o chat em uma pergunta ou em um formulário, adicione um destes parâmetros ao link:
+
+| Adicione | O chat abre em |
+| :-- | :-- |
+| `?trigger=TRIGGER_ID` | Um dos seus gatilhos do tipo pergunta |
+| `?q=Quanto%20custa%20uma%20sess%C3%A3o%3F` | Sua própria pergunta (codificada para URL) |
+| `?form=FORM_ID` | Um dos seus formulários |
+
 ---
 
 ## Escaneie e converse (QR Code)
@@ -73,6 +81,7 @@ Alterne entre os modos na parte superior do painel. Clique em **Obter o código*
 | **Altura** | Padrão | Altura do chat na sua página, em pixels (mínimo 300). |
 | **Texto do botão** | Popup | O rótulo do botão que geramos para você. |
 | **Largura** | Popup | Largura da janela popup, em pixels (mínimo 320, padrão 440). |
+| **Ao abrir** | Bolha, Popup | Faz uma pergunta ou inicia um formulário quando o visitante abre o chat. |
 
 ### Padrão
 
@@ -137,6 +146,47 @@ Attlas.close("YOUR_CHAT_ID");
 ```
 
 O painel preenche o ID do chat, o texto do botão e a largura para você.
+
+### Abrir em uma pergunta ou em um formulário
+
+Em **Ao abrir**, escolha o que o chat faz quando um visitante o abre:
+
+| Escolha | O que o visitante vê |
+| :-- | :-- |
+| **Nada** | A tela inicial do seu chat. |
+| **Fazer uma pergunta** | A pergunta aparece como mensagem dele, e a IA responde. |
+| **Iniciar um formulário** | O formulário escolhido, a partir da primeira pergunta. |
+
+Para **Fazer uma pergunta**, escolha uma aba:
+
+- **Gatilho**: um dos seus gatilhos do tipo pergunta. O visitante recebe a pergunta no idioma dele, ela conta nos cliques do gatilho, e o código acompanha suas edições da pergunta.
+- **Personalizado**: a pergunta que você digitar, até 500 caracteres.
+
+O painel adiciona sua escolha ao código:
+
+```html
+<!-- Bolha: no script -->
+<script src="https://attlas.so/embed.js" id="YOUR_CHAT_ID" data-question="Quanto custa uma sessão?" async></script>
+
+<!-- Popup: em cada botão, para ter vários na mesma página -->
+<button data-attlas-open="YOUR_CHAT_ID" data-attlas-trigger="TRIGGER_ID">Nossos preços</button>
+<button data-attlas-open="YOUR_CHAT_ID" data-attlas-form="FORM_ID">Pedir um orçamento</button>
+
+<!-- Link para criadores de sites -->
+<a href="#attlas-open=YOUR_CHAT_ID&form=FORM_ID">Pedir um orçamento</a>
+```
+
+```js
+Attlas.open("YOUR_CHAT_ID", { question: "Vocês entregam em Lisboa?" });
+```
+
+<Info>
+  O chat faz a pergunta uma única vez por conversa. Um visitante que fecha a bolha, reabre ou muda de página mantém a conversa e não vê a pergunta duas vezes.
+</Info>
+
+<Note>
+  O modo Padrão não tem a opção **Ao abrir**. O chat dele carrega junto com a sua página, antes de qualquer interação: uma pergunta gastaria uma mensagem a cada visualização da página.
+</Note>
 
 ### Lista de permissões de domínio
 
