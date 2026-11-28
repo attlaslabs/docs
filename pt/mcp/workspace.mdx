@@ -98,13 +98,8 @@ Conecte seu assistente de IA ao seu workspace do Attlas em três etapas:
 
     ```toml Codex
     [mcp_servers.attlas]
-    command = "npx"
-    args = [
-      "mcp-remote",
-      "https://mcp.attlas.so",
-      "--header",
-      "Authorization: Bearer atk_your_api_key"
-    ]
+    url = "https://mcp.attlas.so"
+    http_headers = { "Authorization" = "Bearer atk_your_api_key" }
     ```
 
     </CodeGroup>

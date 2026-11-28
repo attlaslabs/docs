@@ -1,11 +1,11 @@
 ---
 title: "Workspace MCP"
 sidebarTitle: "Espace de travail"
-description: "Créez des clés API d'Espace de travail pour connecter des assistants de codage IA et des outis de bureau à votre espace de travail Attlas via MCP."
+description: "Créez des clés API d'Espace de travail pour connecter des assistants de codage IA et des outils de bureau à votre espace de travail Attlas via MCP."
 tag: "New"
 ---
 
-Les clés API d'Espace de travail permettent aux outis de dévelopement externes et aux assistants IA (Claude Code, Cursor, Claude Desktop, VS Code et Codex) de se connecter à l'ensemble de votre espace de travail Attlas en utilisant le Model Context Protocol (MCP).
+Les clés API d'Espace de travail permettent aux outils de développement externes et aux assistants IA (Claude Code, Cursor, Claude Desktop, VS Code et Codex) de se connecter à l'ensemble de votre espace de travail Attlas en utilisant le Model Context Protocol (MCP).
 
 Attlas expose 67 outils au total dans votre espace de travail : 30 outils de lecture, 30 outils d'écriture et 7 outils de suppression. Contrairement au point de terminaison MCP de chat public, les clés API d'Espace de travail sont des identifiants privés avec périmètre qui couvrent tous les chats, documents de connaissances, déclencheurs, contacts, formulaires, campagnes et analyses de votre espace de travail.
 
@@ -19,7 +19,7 @@ Vous pouvez en faire de même depuis le dashboard via [l'Agent intégré](/fr/ba
 
 ---
 
-## Démarage rapide
+## Démarrage rapide
 
 Connectez votre assistant IA à votre espace de travail Attlas en trois étapes :
 
@@ -97,13 +97,8 @@ Connectez votre assistant IA à votre espace de travail Attlas en trois étapes 
 
     ```toml Codex
     [mcp_servers.attlas]
-    command = "npx"
-    args = [
-      "mcp-remote",
-      "https://mcp.attlas.so",
-      "--header",
-      "Authorization: Bearer atk_your_api_key"
-    ]
+    url = "https://mcp.attlas.so"
+    http_headers = { "Authorization" = "Bearer atk_your_api_key" }
     ```
 
     </CodeGroup>
@@ -140,8 +135,8 @@ Pour vous connecter depuis claude.ai ou l'application de bureau Claude, ajoutez 
   <Step title="Définissez Authentification sur Aucune">
     Après avoir continué, Claude sonde l'URL et peut présélectioner **Toujours requise**, marquée *Détectée*. Il s'agit d'un faux positif : le serveur renvoie `401` à la sonde non authentifiée, et Claude interprète cela comme OAuth. Choisissez **Aucune** à la place. La description de cette option le dit explictement : *« ou pour les serveurs qui utilisent une clé API plutôt qu'OAuth. »* La section **Client OAuth** disparaît alors.
   </Step>
-  <Step title="Ajoutez la clé comme en-tête de requèe">
-    Ouvrez **En-têtes de requèe** et ajoutez un en-tête :
+  <Step title="Ajoutez la clé comme en-tête de requête">
+    Ouvrez **En-têtes de requête** et ajoutez un en-tête :
 
     | Champ | Valeur |
     | --- | --- |
@@ -159,7 +154,7 @@ Pour vous connecter depuis claude.ai ou l'application de bureau Claude, ajoutez 
 </Steps>
 
 <Note>
-  **En-têtes de requèe** est une fonctionnalité bêta disponible pour un ensemble limité d'organisations. Si vous ne voyez pas cette section, connectez-vous avec Claude Code ou `mcp-remote` à la place (voir [Démarage rapide](#démarage-rapide) ci-dessus).
+  **En-têtes de requête** est une fonctionnalité bêta disponible pour un ensemble limité d'organisations. Si vous ne voyez pas cette section, connectez-vous avec Claude Code ou `mcp-remote` à la place (voir [Démarrage rapide](#démarrage-rapide) ci-dessus).
 </Note>
 
 ### Dépannage
@@ -168,8 +163,8 @@ Pour vous connecter depuis claude.ai ou l'application de bureau Claude, ajoutez 
 | --- | --- | --- |
 | La connexion échoue, Claude demande de se connecter avec OAuth | Authentification laissée sur **Toujours requise**, ou la valeur de l'en-tête manque le préfixe `Bearer ` | Supprimez le connecteur, rajoutez-le avec **Aucune** et une valeur `Bearer atk_...` correcte |
 | `401` à chaque appel | Clé erronée, révoquée ou mal formée ; valeur envoyée sans `Bearer ` | Vérifiez la clé dans l'onglet **Clés API** d'Attlas ; rajoutez le connecteur avec la valeur exacte |
-| Outis manquants après la connexion | Le périmètre de la clé ne les inclut pas | Créez une clé avec le périmètre **Écrire** ou **Supprimer** |
-| Fonctionne dans Claude Code mais pas sur claude.ai | La fonctionnalité bêta des en-têtes de requèe n'est pas activée pour votre organisation | Utilisez Claude Code ou `mcp-remote`, ou contactez le support Claude pour demander l'accès |
+| Outils manquants après la connexion | Le périmètre de la clé ne les inclut pas | Créez une clé avec le périmètre **Écrire** ou **Supprimer** |
+| Fonctionne dans Claude Code mais pas sur claude.ai | La fonctionnalité bêta des en-têtes de requête n'est pas activée pour votre organisation | Utilisez Claude Code ou `mcp-remote`, ou contactez le support Claude pour demander l'accès |
 | `429 Limite de débit dépassée` | Plus de 120 appels en une minute avec la même clé | Attendez le nombre de secondes indiqué dans l'en-tête `retry-after`, puis réessayez |
 
 ---
@@ -211,7 +206,7 @@ Le serveur MCP d'Espace de travail fonctionne avec tous les plans. Quelques acti
 
 ---
 
-## Outis disponibles
+## Outils disponibles
 
 Attlas propose 67 outils au total à travers les périmètres de lecture, d'écriture et de suppression. Chaque outil nécessite le périmètre indiqué à côté, et une clé ne voit que les outils autorisés par son périmètre.
 

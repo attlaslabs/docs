@@ -97,13 +97,8 @@ Connect your AI assistant to your Attlas workspace in three steps:
 
     ```toml Codex
     [mcp_servers.attlas]
-    command = "npx"
-    args = [
-      "mcp-remote",
-      "https://mcp.attlas.so",
-      "--header",
-      "Authorization: Bearer atk_your_api_key"
-    ]
+    url = "https://mcp.attlas.so"
+    http_headers = { "Authorization" = "Bearer atk_your_api_key" }
     ```
 
     </CodeGroup>
