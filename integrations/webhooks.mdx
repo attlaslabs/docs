@@ -139,6 +139,7 @@ Contact events fire whenever a visitor leaves contact details through a lead cap
 | `origin` | `string` | Raw `?origin=` query parameter from the URL if present. |
 | `preferred_at` | `string` | Preferred meeting or contact timestamp if requested by the visitor. |
 | `conversation_id` | `string` | Unique identifier of the chat conversation. |
+| `playground` | `boolean` | `true` when you created this contact yourself, testing your chat in the dashboard Playground. Omitted for real visitors. |
 | `history` | `array` | Chronological list of chat messages exchanged prior to submission. |
 
 ### Lead intent (`kind`)
@@ -149,6 +150,19 @@ Use `kind` to identify why the contact was created:
 - `human_request`: Visitor asked to speak with a human team member.
 - `booking`: Visitor scheduled a meeting via Google Calendar.
 - `whatsapp`: Visitor clicked a WhatsApp trigger to continue the conversation on WhatsApp.
+
+### Tests from the Playground
+
+When you test your chat in the dashboard Playground (lead form, WhatsApp trigger, newsletter, booking), Attlas still sends the webhooks, so you can check your setup end to end. In your Attlas CRM, these contacts show a **Test** badge and stay out of your stats.
+
+Their payloads carry `"playground": true` in `data`. For `event_created`, the field is in `data` and in `data.contact`. A real visitor's payload never includes it.
+
+- `event_canceled` does not carry the field: match its `contact_id` with the contact you already received.
+- `form_completed` never comes from the Playground, where forms run without saving anything.
+
+<Tip>
+To keep your own tests out of your CRM or automations, ignore every payload where `data.playground` is `true`.
+</Tip>
 
 ---
 

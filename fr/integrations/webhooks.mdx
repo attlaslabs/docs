@@ -139,6 +139,7 @@ Les événements de contact se déclenchent chaque fois qu'un visiteur laisse se
 | `origin` | `string` | Paramètre de requête brut `?origin=` de l'URL s'il est présent. |
 | `preferred_at` | `string` | Horodatage de rendez-vous ou de contact préféré si demandé par le visiteur. |
 | `conversation_id` | `string` | Identifiant unique de la conversation du chat. |
+| `playground` | `boolean` | `true` quand vous avez créé ce contact vous-même, en testant votre chat dans le Playground du tableau de bord. Absent pour un vrai visiteur. |
 | `history` | `array` | Liste chronologique des messages du chat échangés avant la soumission. |
 
 ### Intention du lead (`kind`)
@@ -149,6 +150,19 @@ Utilisez `kind` pour identifier la raison pour laquelle le contact a été cré�
 - `human_request` : le visiteur a demandé à parler avec un membre humain de l'équipe.
 - `booking` : le visiteur a planifié un rendez-vous via Google Agenda.
 - `whatsapp` : le visiteur a cliqué sur un déclencheur WhatsApp pour poursuivre la conversation sur WhatsApp.
+
+### Tests depuis le Playground
+
+Quand vous testez votre chat dans le Playground du tableau de bord (formulaire de lead, déclencheur WhatsApp, newsletter, réservation), Attlas envoie quand même les webhooks : vous pouvez vérifier votre configuration de bout en bout. Dans le CRM d'Attlas, ces contacts portent un badge **Test** et ne comptent pas dans vos statistiques.
+
+Leurs payloads contiennent `"playground": true` dans `data`. Pour `event_created`, le champ figure dans `data` et dans `data.contact`. Le payload d'un vrai visiteur ne le contient jamais.
+
+- `event_canceled` ne porte pas ce champ : rapprochez son `contact_id` du contact déjà reçu.
+- `form_completed` ne part jamais du Playground, où les formulaires se jouent sans rien enregistrer.
+
+<Tip>
+Pour garder vos propres tests hors de votre CRM ou de vos automatisations, ignorez tout payload dont `data.playground` vaut `true`.
+</Tip>
 
 ---
 
