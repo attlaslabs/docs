@@ -61,6 +61,8 @@ When the form reaches an answer block, the chat input bar adapts to what is expe
 | :--- | :--- | :--- | :--- |
 | **Choice** | `/choice` | Button options under the question. | Select one option. You can also toggle **Several answers** in settings for multi-select. |
 | **Checkboxes** | `/checkboxes` | Checkbox options under the question. | Select one or more options, then tap **Continue**. |
+| **Rating** | `/rating` | Stars under the question. | Tap a star. |
+| **Linear scale** | `/scale` | Numbered buttons, with a label at each end. | Tap a number (0 to 10 by default). |
 | **Text** | `/text` | Standard text input. | Non-empty text with optional maximum length. Supports voice dictation on mobile. |
 | **Number** | `/number` | Numeric keyboard. | Numbers only, with optional minimum and maximum limits. |
 | **Link** | `/url` | URL keyboard. | Valid website address (`https://` added automatically if missing). |
@@ -87,6 +89,52 @@ Contact fields capture visitor details and qualify leads in your CRM. Each conta
 <Warning>
   A form needs at least one contact field to create a lead in your CRM. If you only ask choice, checkbox, or text questions, responses are stored in the conversation history but no contact card is created.
 </Warning>
+
+---
+
+## Show a block only to some visitors
+
+A block can depend on an earlier answer. Visitors who pick "Delivery" get asked for their address; visitors who pick "Pick-up" never see that question. Conditions work on every plan.
+
+### Add a condition
+
+1. Click the handle on the left of the block (the one you drag) to open its settings.
+2. Click **Condition**.
+3. Pick the question it depends on. You can pick a **Single choice**, **Checkboxes**, **Rating**, **Linear scale**, **Text** or **Number** placed above the block.
+4. Say which answers show the block:
+   - **Choice**: tick the answers.
+   - **Rating**, **scale** or **number**: set **From** and **To** (both included). On a number you can leave one empty: **From** 1000 alone means 1000 or more.
+   - **Text**: pick **Contains** or **Doesn't contain**, then type the words, separated by commas.
+
+The block then carries a label such as `If Delivery or pick-up: Delivery`. Click it to change or remove the condition.
+
+<Tip>
+  To give several blocks in a row the same condition, click the handle of the first one, then Shift + click the handle of the last one.
+</Tip>
+
+### How words match on a text answer
+
+- **Whole words only.** `art` matches "I teach art", never "start" or "artist".
+- **Capitals, accents and plurals don't count.** `car` matches "Two Cars". Irregular plurals and other forms of a word do not (`child` misses "children"): list each form you expect, like `deliver, delivery`.
+- **Several words in one entry form a phrase.** `camping car` matches "a camping-car".
+- **Words are not translated.** Write them in the language your visitors answer in.
+
+### How conditions behave
+
+- **The bubbles that ask a question go with it.** When you hide a question, its message bubbles right above it disappear too. If you put the condition on the bubble right above an answer, the answer takes it too, so nobody gets a field without its question. A bubble on its own, like "Sorry, we don't deliver there yet", can take its own condition.
+- **Conditions chain.** If a block's question is hidden, the block is hidden too. That gives you "if A, then if B".
+- **Show if, nothing else.** You can't jump to another step or combine two questions in one rule.
+- **Moving or deleting a question.** If blocks depend on it, Attlas asks you first, then removes their conditions.
+- **What you receive.** Your CRM, the `form_completed` webhook and the funnel only get answers to questions the visitor saw. In the funnel, a conditional step counts the visitors who saw it, and shows its condition.
+- **The agent can write them.** Ask the Attlas agent for a form with conditions and it sets them up.
+
+<Warning>
+  Attlas creates the lead at the last contact field the visitor can reach. Visitors who take a branch with no contact field leave no contact card. On a lead form, put a contact field in every branch.
+</Warning>
+
+<Info>
+  An `@` reference to a conditional question reads blank for visitors who skipped it. The editor flags any bubble or thank-you message that does this.
+</Info>
 
 ---
 

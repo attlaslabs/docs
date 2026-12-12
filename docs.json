@@ -215,7 +215,8 @@
                   "pro/opengraph",
                   "pro/reports",
                   "pro/customization",
-                  "pro/campaigns"
+                  "pro/campaigns",
+                  "pro/catalog"
                 ]
               },
               {
@@ -352,7 +353,8 @@
                   "fr/pro/opengraph",
                   "fr/pro/reports",
                   "fr/pro/customization",
-                  "fr/pro/campaigns"
+                  "fr/pro/campaigns",
+                  "fr/pro/catalog"
                 ],
                 "icon": "gift"
               },
@@ -484,7 +486,8 @@
                   "pt/pro/opengraph",
                   "pt/pro/reports",
                   "pt/pro/customization",
-                  "pt/pro/campaigns"
+                  "pt/pro/campaigns",
+                  "pt/pro/catalog"
                 ],
                 "icon": "gift"
               },

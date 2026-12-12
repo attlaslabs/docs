@@ -61,6 +61,8 @@ Quando o formulário chega a um bloco de resposta, a barra de entrada do chat se
 | :--- | :--- | :--- | :--- |
 | **Escolha** | `/choice` | Opções em botões abaixo da pergunta. | Selecionar uma opção. Você também pode ativar **Várias respostas** nas configurações para seleção múltipla. |
 | **Caixas de seleção** | `/checkboxes` | Opções em caixa de seleção abaixo da pergunta. | Selecione uma ou mais opções e então toque em **Continuar**. |
+| **Avaliação** | `/rating` | Estrelas abaixo da pergunta. | Toque em uma estrela. |
+| **Escala linear** | `/scale` | Botões numerados, com um rótulo em cada ponta. | Toque em um número (0 a 10 por padrão). |
 | **Texto** | `/text` | Entrada de texto padrão. | Texto não vazio com comprimento máximo opcional. Suporta ditado por voz no celular. |
 | **Número** | `/number` | Teclado numérico. | Apenas números, com limites mínimo e máximo opcionais. |
 | **Link** | `/url` | Teclado de URL. | Endereço de site válido (`https://` adicionado automaticamente se estiver faltando). |
@@ -87,6 +89,52 @@ Os campos de contato capturam os detalhes do visitante e qualificam leads no CRM
 <Warning>
   Um formulário precisa de pelo menos um campo de contato para criar um lead no seu CRM. Se você fizer apenas perguntas de escolha, caixas de seleção ou texto, as respostas são armazenadas no histórico da conversa, mas nenhum cartão de contato é criado.
 </Warning>
+
+---
+
+## Mostrar um bloco só para alguns visitantes
+
+Um bloco pode depender de uma resposta anterior. Quem escolhe "Entrega" informa o endereço; quem escolhe "Retirada" nunca vê essa pergunta. As condições funcionam em todos os planos.
+
+### Adicionar uma condição
+
+1. Clique na alça à esquerda do bloco (a que serve para arrastar) para abrir as configurações.
+2. Clique em **Condição**.
+3. Escolha a pergunta da qual ele depende. Você pode escolher uma **Escolha única**, **Caixas de seleção**, uma **Avaliação**, uma **Escala linear**, um **Texto** ou um **Número** colocado acima do bloco.
+4. Indique as respostas que mostram o bloco:
+   - **Escolha**: marque as respostas.
+   - **Avaliação**, **escala** ou **número**: defina **De** e **Até** (os dois valores incluídos). Em um número, você pode deixar um deles vazio: só **De** 1000 quer dizer 1000 ou mais.
+   - **Texto**: escolha **Contém** ou **Não contém** e digite as palavras, separadas por vírgulas.
+
+O bloco passa a mostrar uma etiqueta como `Se Entrega ou retirada: Entrega`. Clique nela para mudar ou remover a condição.
+
+<Tip>
+  Para dar a mesma condição a vários blocos seguidos, clique na alça do primeiro e depois em Shift + clique na alça do último.
+</Tip>
+
+### Como as palavras são reconhecidas em um texto
+
+- **Só palavras inteiras.** `arte` reconhece "Dou aula de arte", nunca "parte" nem "artista".
+- **Maiúsculas, acentos e plural não contam.** `carro` reconhece "Dois Carros". Plurais irregulares e outras formas da palavra, não (`pão` não reconhece "pães"): liste cada forma esperada, como `entregar, entrega`.
+- **Várias palavras na mesma entrada formam uma expressão.** `motor home` reconhece "um motor-home".
+- **As palavras não são traduzidas.** Escreva no idioma em que os visitantes respondem.
+
+### Como as condições funcionam
+
+- **As bolhas que fazem uma pergunta vão junto com ela.** Quando você esconde uma pergunta, as bolhas de mensagem logo acima somem também. Se você coloca a condição na bolha logo acima de uma resposta, a resposta também fica com ela: ninguém recebe um campo sem a pergunta. Uma bolha sozinha, como "Desculpe, ainda não entregamos aí", pode ter a própria condição.
+- **As condições se encadeiam.** Se a pergunta de um bloco está escondida, o bloco também fica. Assim você monta "se A, e depois se B".
+- **Mostrar se, nada além.** Não dá para pular para outra etapa nem combinar duas perguntas na mesma regra.
+- **Mover ou excluir uma pergunta.** Se houver blocos que dependem dela, o Attlas pergunta antes e depois remove as condições deles.
+- **O que você recebe.** O CRM, o webhook `form_completed` e o funil só recebem as respostas às perguntas que o visitante viu. No funil, uma etapa condicional conta os visitantes que a viram e mostra a condição dela.
+- **O agente também cria condições.** Peça ao agente do Attlas um formulário com condições e ele as configura.
+
+<Warning>
+  O Attlas cria o lead no último campo de contato que o visitante consegue alcançar. Quem segue um caminho sem campo de contato não gera nenhum cartão de contato. Em um formulário de captação de leads, coloque um campo de contato em cada caminho.
+</Warning>
+
+<Info>
+  Uma referência `@` a uma pergunta condicional fica vazia para quem não a viu. O editor sinaliza qualquer bolha ou mensagem de agradecimento que tenha uma.
+</Info>
 
 ---
 

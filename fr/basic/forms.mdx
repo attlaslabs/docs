@@ -61,6 +61,8 @@ Lorsque le formulaire atteint un bloc de réponse, la barre de saisie du chat s'
 | :--- | :--- | :--- | :--- |
 | **Choix** | `/choice` | Options de boutons sous la question. | Sélectionnez une option. Vous pouvez aussi activer **Plusieurs réponses** dans les paramètres pour activer le choix multiple. |
 | **Cases à cocher** | `/checkboxes` | Options de cases à cocher sous la question. | Sélectionnez une ou plusieurs options, puis appuyez sur **Continuer**. |
+| **Note** | `/rating` | Des étoiles sous la question. | Touchez une étoile. |
+| **Échelle** | `/scale` | Des boutons numérotés, avec un libellé à chaque bout. | Touchez un chiffre (0 à 10 par défaut). |
 | **Texte** | `/text` | Saisie de texte standard. | Texte non vide avec une longueur maximale optionnelle. Prend en charge la dictée vocale sur mobile. |
 | **Nombre** | `/number` | Clavier numérique. | Uniquement des nombres, avec des limites minimale et maximale optionnelles. |
 | **Lien** | `/url` | Clavier URL. | Adresse de site Web valide (`https://` ajouté automatiquement si manquante). |
@@ -87,6 +89,52 @@ Les champs de contact capturent les détails des visiteurs et qualifient les lea
 <Warning>
   Un formulaire a besoin d'au moins un champ de contact pour créer un lead dans votre CRM. Si vous posez uniquement des questions de type choix, cases à cocher ou texte, les réponses sont enregistrées dans l'historique de la conversation mais aucune fiche de contact n'est créée.
 </Warning>
+
+---
+
+## Montrer un bloc à certains visiteurs seulement
+
+Un bloc peut dépendre d'une réponse précédente. Le visiteur qui choisit « Livraison » donne son adresse ; celui qui choisit « Retrait » ne voit jamais cette question. Les conditions marchent sur tous les plans.
+
+### Ajouter une condition
+
+1. Cliquez sur la poignée à gauche du bloc (celle qui sert à le déplacer) pour ouvrir ses réglages.
+2. Cliquez sur **Condition**.
+3. Choisissez la question dont il dépend. Vous pouvez choisir un **Choix unique**, des **Cases à cocher**, une **Note**, une **Échelle**, un **Texte** ou un **Nombre** placés au-dessus du bloc.
+4. Indiquez les réponses qui montrent le bloc :
+   - **Choix** : cochez les réponses.
+   - **Note**, **échelle** ou **nombre** : réglez **De** et **À** (bornes comprises). Sur un nombre, vous pouvez en laisser un vide : **De** 1000 seul veut dire 1000 ou plus.
+   - **Texte** : choisissez **Contient** ou **Ne contient pas**, puis tapez les mots, séparés par des virgules.
+
+Le bloc porte alors une étiquette comme `Si Livraison ou retrait : Livraison`. Cliquez dessus pour modifier ou retirer la condition.
+
+<Tip>
+  Pour donner la même condition à plusieurs blocs qui se suivent, cliquez sur la poignée du premier, puis faites Maj + clic sur la poignée du dernier.
+</Tip>
+
+### Comment les mots se reconnaissent dans un texte
+
+- **Des mots entiers seulement.** `art` reconnaît « Je donne des cours d'art », jamais « partir » ni « artiste ».
+- **Majuscules, accents et pluriel ne comptent pas.** `voiture` reconnaît « Deux Voitures ». Les pluriels irréguliers et les autres formes d'un mot, non (`cheval` ne reconnaît pas « chevaux ») : listez chaque forme attendue, comme `livrer, livraison`.
+- **Plusieurs mots dans une même entrée forment une expression.** `camping car` reconnaît « un camping-car ».
+- **Les mots ne sont pas traduits.** Écrivez-les dans la langue dans laquelle vos visiteurs répondent.
+
+### Comment se comportent les conditions
+
+- **Les bulles qui posent une question la suivent.** Quand vous cachez une question, les bulles de message juste au-dessus disparaissent avec elle. Si vous posez la condition sur la bulle juste au-dessus d'une réponse, la réponse la prend aussi : personne ne reçoit un champ sans sa question. Une bulle seule, comme « Désolé, nous ne livrons pas encore chez vous », peut avoir sa propre condition.
+- **Les conditions s'enchaînent.** Si la question d'un bloc est cachée, le bloc l'est aussi. C'est ainsi que vous construisez « si A, puis si B ».
+- **Montrer si, rien de plus.** Vous ne pouvez pas sauter vers une autre étape ni combiner deux questions dans une même règle.
+- **Déplacer ou supprimer une question.** Si des blocs en dépendent, Attlas vous demande d'abord, puis retire leurs conditions.
+- **Ce que vous recevez.** Votre CRM, le webhook `form_completed` et l'entonnoir ne reçoivent que les réponses aux questions que le visiteur a vues. Dans l'entonnoir, une étape conditionnelle compte les visiteurs qui l'ont vue, et affiche sa condition.
+- **L'agent sait les écrire.** Demandez à l'agent d'Attlas un formulaire avec des conditions, il les pose pour vous.
+
+<Warning>
+  Attlas crée le lead au dernier champ de contact que le visiteur peut atteindre. Le visiteur qui prend une branche sans champ de contact ne laisse aucune fiche de contact. Sur un formulaire de capture de leads, mettez un champ de contact dans chaque branche.
+</Warning>
+
+<Info>
+  Une référence `@` à une question conditionnelle reste vide pour le visiteur qui ne l'a pas vue. L'éditeur signale toute bulle ou tout message de remerciement qui en contient une.
+</Info>
 
 ---
 

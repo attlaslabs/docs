@@ -1,0 +1,104 @@
+---
+title: "Catalogue"
+sidebarTitle: "Catalogue"
+description: "Listez vos prestations avec leur prix et leur durée. Votre chat les présente, additionne la sélection du visiteur et prend le rendez-vous."
+tag: "Beta"
+---
+
+Le **Catalogue** est un tableau de vos prestations : nom, description, photo, prix et durée. Votre chat le lit comme une grille tarifaire. Lorsqu'un visiteur demande « combien coûte une coupe de cheveux ? », la réponse vient directement de votre tableau. Elle ne vient pas de votre base de connaissances, et l'IA ne devine jamais un prix.
+
+<Note>
+Le Catalogue est en version bêta. Il fonctionne pour toute offre faite de prestations : séances, cours, soins, forfaits.
+</Note>
+
+---
+
+## Ce que vos visiteurs peuvent faire
+
+- **Demander des prix et des durées** : le chat affiche les prestations correspondantes dans une carte, avec le prix exact de votre tableau.
+- **Combiner plusieurs prestations** : « une coupe et une barbe » donne une carte récapitulative avec le prix total et la durée totale. Attlas fait le calcul, jamais l'IA.
+- **Obtenir des suggestions** : le chat peut suggérer un complément ou une prestation qui tient dans un budget (« J'ai 40 € »). Il ne pioche que dans votre tableau et n'invente jamais ni prestation ni prix.
+- **Réserver** : le bouton **Réserver** sur la carte récapitulative ouvre les créneaux libres, avec les prestations choisies déjà cochées.
+
+Les prix sont affichés dans la devise de votre chat, dans la langue du visiteur. Les noms et descriptions de vos prestations sont traduits automatiquement après chaque sauvegarde.
+
+---
+
+## Configurer votre catalogue
+
+1. Dans votre tableau de bord, sélectionnez votre chat et cliquez sur **Catalogue** dans la barre latérale.
+2. Cliquez sur **Ajouter le Catalogue**. Votre abonnement Pro comprend un catalogue.
+3. Sous **Choisissez votre métier**, choisissez votre point de départ. Les prestations d'exemple viennent pour l'instant d'un salon de coiffure : 15 prestations pour démarrer, tous modifiables.
+4. Remplacez les exemples par les vôtres, ou cliquez sur **Tout effacer…** pour commencer avec un tableau vide.
+5. Vérifiez la **Devise** de vos prix.
+
+Chaque modification s'enregistre automatiquement. Pour réordonner les prestations, faites-les glisser par leur poignée.
+
+Vous n'avez pas à tout retaper. Donnez à l'[agent du tableau de bord](/fr/basic/agent) ce que vous avez déjà : une capture d'écran de votre catalogue WhatsApp, une photo de votre grille tarifaire, un PDF ou un tableur. Il remplit le tableau et demande les durées si elles manquent.
+
+### Champs d'une prestation
+
+| Champ | Description |
+| --- | --- |
+| `Photo` | L'image affichée sur la carte de la prestation. |
+| `Nom` | Le nom de la prestation, jusqu'à 80 caractères. Obligatoire. |
+| `Description` | Ce que le client obtient, en une phrase. Le chat s'en sert pour expliquer la prestation. Jusqu'à 500 caractères. |
+| `Prix` | Un nombre, comme 45 ou 45,50. |
+| `Tarif` | **Fixe** pour un prix exact, **À partir de** lorsque le prix peut augmenter (cheveux longs, produit supplémentaire). |
+| `Durée` | Entre 5 minutes et 10 heures. C'est le temps que le rendez-vous bloque dans votre agenda. |
+
+<Tip>
+Une prestation qui existe en deux durées (une séance de 30 minutes et une d'une heure) fonctionne mieux en deux lignes, chacune avec son propre prix et sa durée.
+</Tip>
+
+<Warning>
+Changer de devise ne convertit pas vos montants : 45 reste 45. Vérifiez vos prix après le changement.
+</Warning>
+
+---
+
+## Prendre des rendez-vous
+
+Vous n'avez pas besoin d'un agenda pour utiliser le Catalogue : sans agenda, votre chat affiche toujours vos prix et calcule le total. Pour prendre des rendez-vous, connectez [Google Calendar](/fr/integrations/google-calendar) à votre chat, puis Attlas ajoute deux choses pour vous :
+
+- un [formulaire](/fr/basic/forms) **Prendre rendez-vous** : le visiteur choisit une ou plusieurs prestations, puis un créneau horaire, puis donne son prénom et ses coordonnées ;
+- un déclencheur qui lance ce formulaire depuis le menu de votre chat.
+
+Les créneaux libres tiennent compte de la durée totale des prestations choisies. Une prestation de deux heures n'est jamais proposé à 17 h si vous fermez à 18 h. Le rendez-vous est créé dans votre Google Calendar avec les prestations comme titre, et vous êtes averti.
+
+<Info>
+Chaque rendez-vous conserve une copie de ses prestations et de leurs prix. Si vous modifiez un prix ultérieurement, les rendez-vous existants restent inchangés.
+</Info>
+
+---
+
+## Ce que le visiteur reçoit
+
+Après avoir réservé, le visiteur reçoit :
+
+- un **e-mail de confirmation**, avec des boutons pour ajouter le rendez-vous à Google Calendar, Outlook ou Apple Calendar ;
+- un **rappel la veille** et **un autre 2 heures avant**, par e-mail, et sur WhatsApp s'il a donné son numéro ;
+- un **lien pour annuler**, utilisable jusqu'au début du rendez-vous. L'annulation libère le créneau dans votre agenda et vous avertit.
+
+Si vous supprimez ou déplacez l'événement dans Google Calendar, le visiteur en est informé au prochain rappel et les rappels suivent le nouvel horaire.
+
+---
+
+## Gérer le catalogue avec l'agent
+
+L'agent du tableau de bord peut aussi ajouter, modifier et réordonner vos prestations. En mode Manuel, il demande votre approbation avant chaque modification.
+
+---
+
+## Abonnements et catalogues supplémentaires
+
+<Note>
+Le Catalogue est disponible avec l'abonnement **Pro**, qui comprend un catalogue. Chaque autre chat qui a besoin d'un catalogue en prend un de plus, acheté en add-on. Sur l'abonnement Free, la page Catalogue propose de passer au Pro.
+</Note>
+
+Un catalogue appartient à un chat à la fois. Depuis le menu de la page **Catalogue**, vous pouvez :
+
+- **Déplacer vers un autre chat…** : le chat que vous quittez garde ses prestations, et elles reviennent si le catalogue y revient ;
+- **Retirer de ce chat** : rien n'est supprimé, et le catalogue devient libre pour un autre chat.
+
+Seul le propriétaire de l'espace de travail peut acheter un catalogue.

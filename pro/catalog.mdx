@@ -1,0 +1,104 @@
+---
+title: "Catalog"
+sidebarTitle: "Catalog"
+description: "List your services with their price and duration. Your chat presents them, adds up a visitor's selection and books the appointment."
+tag: "Beta"
+---
+
+The **Catalog** is a table of your services: name, description, photo, price and duration. Your chat reads it like a price list. When a visitor asks "how much is a haircut?", the answer comes straight from your table. It does not come from your knowledge base, and the AI never guesses a price.
+
+<Note>
+The Catalog is in beta. It works for any offer made of services: sessions, classes, treatments, packages.
+</Note>
+
+---
+
+## What your visitors can do
+
+- **Ask about prices and durations**: the chat shows the matching services in a card, with the exact price from your table.
+- **Combine several services**: "a cut and a beard trim" gives a summary card with the total price and the total duration. Attlas does the math, never the AI.
+- **Get suggestions**: the chat can suggest a matching extra service or one that fits a budget ("I have 40 €"). It only picks from your table and never invents a service or a price.
+- **Book**: the **Book** button on the summary card opens the free time slots, with the chosen services already selected.
+
+Prices are shown in your chat's currency, in the visitor's language. Your service names and descriptions are translated automatically after each save.
+
+---
+
+## Setting up your catalog
+
+1. In your dashboard, select your chat and click **Catalog** in the sidebar.
+2. Click **Add the Catalog**. Your Pro plan includes one catalog.
+3. Under **Choose your business**, pick your starting point. The example services come from a hair salon for now: 15 services to start from, all editable.
+4. Replace the examples with your own, or click **Clear all…** to start from an empty table.
+5. Check the **Currency** of your prices.
+
+Every change saves on its own. To reorder services, drag them by their handle.
+
+You don't have to type everything again. Give the [dashboard agent](/basic/agent) what you already have: a screenshot of your WhatsApp catalog, a photo of your price list, a PDF or a spreadsheet. It fills the table and asks for the durations if they are missing.
+
+### Service fields
+
+| Field | Description |
+| --- | --- |
+| `Photo` | The picture shown on the service card. |
+| `Name` | The name of the service, up to 80 characters. Required. |
+| `Description` | What the client gets, in one sentence. The chat uses it to explain the service. Up to 500 characters. |
+| `Price` | A number, like 45 or 45.50. |
+| `Rate` | **Fixed** for an exact price, **From** when the price can go up (long hair, extra product). |
+| `Duration` | Between 5 minutes and 10 hours. It sets how long the appointment blocks your calendar. |
+
+<Tip>
+A service that comes in two lengths (a 30-minute and a 1-hour session) works best as two rows, each with its own price and duration.
+</Tip>
+
+<Warning>
+Changing the currency does not convert your amounts: 45 stays 45. Check your prices after switching.
+</Warning>
+
+---
+
+## Taking bookings
+
+You don't need a calendar to use the Catalog: without one, your chat still shows your prices and adds up the total. To take bookings, connect [Google Calendar](/integrations/google-calendar) on your chat, then Attlas adds two things for you:
+
+- a **Book an appointment** [form](/basic/forms): the visitor picks one or more services, then a time slot, then gives their first name and contact details;
+- a trigger that starts this form from your chat menu.
+
+Free slots take the total duration of the chosen services into account. A two-hour service is never offered at 5 pm if you close at 6 pm. The appointment is created in your Google Calendar with the services as its title, and you are notified.
+
+<Info>
+Each appointment keeps a copy of its services and prices. If you change a price later, existing appointments stay the same.
+</Info>
+
+---
+
+## What the visitor receives
+
+After booking, the visitor gets:
+
+- a **confirmation email**, with buttons to add the appointment to Google Calendar, Outlook or Apple Calendar;
+- a **reminder the day before** and **another 2 hours before**, by email, and on WhatsApp if they gave their number;
+- a **link to cancel**, usable until the appointment starts. Cancelling frees the slot in your calendar and notifies you.
+
+If you delete or move the event in Google Calendar, the visitor is told at the next reminder and the reminders follow the new time.
+
+---
+
+## Managing the catalog with the agent
+
+The dashboard agent can also add, edit and reorder your services. In Manual mode, it asks your approval before each change.
+
+---
+
+## Plans and extra catalogs
+
+<Note>
+The Catalog is available on the **Pro** plan, which includes one catalog. Each extra chat that needs a catalog takes an extra catalog, bought as an add-on. On the Free plan, the Catalog page offers to upgrade.
+</Note>
+
+A catalog belongs to one chat at a time. From the **Catalog** page menu you can:
+
+- **Move to another chat…**: the chat you leave keeps its services, and they come back if the catalog returns;
+- **Remove from this chat**: nothing is deleted, and the catalog becomes free for another chat.
+
+Only the workspace owner can buy a catalog.

@@ -1,0 +1,104 @@
+---
+title: "Catálogo"
+sidebarTitle: "Catálogo"
+description: "Liste seus serviços com preço e duração. Seu chat os apresenta, soma a seleção do visitante e agenda o horário."
+tag: "Beta"
+---
+
+O **Catálogo** é uma tabela dos seus serviços: nome, descrição, foto, preço e duração. Seu chat o lê como uma lista de preços. Quando um visitante pergunta "quanto custa um corte de cabelo?", a resposta vem diretamente da sua tabela. Ela não vem da sua base de conhecimento e a IA nunca adivinha um preço.
+
+<Note>
+O Catálogo está em beta. Funciona para qualquer oferta composta por serviços: sessões, aulas, tratamentos, pacotes.
+</Note>
+
+---
+
+## O que seus visitantes podem fazer
+
+- **Perguntar sobre preços e durações**: o chat exibe os serviços correspondentes em um cartão, com o preço exato da sua tabela.
+- **Combinar vários serviços**: "um corte e uma barba" gera um cartão resumo com o preço total e a duração total. O Attlas faz a conta, nunca a IA.
+- **Receber sugestões**: o chat pode sugerir um serviço extra complementar ou um que caiba no orçamento ("Tenho 40 €"). Ele só escolhe na sua tabela e nunca inventa um serviço ou um preço.
+- **Agendar**: o botão **Agendar** no cartão resumo abre os horários disponíveis, com os serviços escolhidos já selecionados.
+
+Os preços são exibidos na moeda do seu chat, no idioma do visitante. Os nomes e descrições dos seus serviços são traduzidos automaticamente após cada salvamento.
+
+---
+
+## Configurando seu catálogo
+
+1. No seu painel, selecione seu chat e clique em **Catálogo** na barra lateral.
+2. Clique em **Adicionar o Catálogo**. Seu plano Pro inclui um catálogo.
+3. Em **Escolha seu ramo**, escolha seu ponto de partida. Os serviços de exemplo vêm de um salão de cabeleireiro por enquanto: 15 serviços para começar, todos editáveis.
+4. Substitua os exemplos pelos seus próprios ou clique em **Apagar tudo…** para começar com uma tabela vazia.
+5. Verifique a **Moeda** dos seus preços.
+
+Cada alteração é salva automaticamente. Para reordenar os serviços, arraste-os pela alça.
+
+Você não precisa digitar tudo novamente. Envie para o [agente do painel](/pt/basic/agent) o que você já tem: uma captura de tela do seu catálogo do WhatsApp, uma foto da sua lista de preços, um PDF ou uma planilha. Ele preenche a tabela e pergunta as durações se estiverem faltando.
+
+### Campos do serviço
+
+| Campo | Descrição |
+| --- | --- |
+| `Foto` | A imagem exibida no cartão do serviço. |
+| `Nome` | O nome do serviço, até 80 caracteres. Obrigatório. |
+| `Descrição` | O que o cliente recebe, em uma frase. O chat a utiliza para explicar o serviço. Até 500 caracteres. |
+| `Preço` | Um número, como 45 ou 45,50. |
+| `Tarifa` | **Fixo** para um preço exato, **A partir de** quando o preço pode aumentar (cabelo longo, produto extra). |
+| `Duração` | Entre 5 minutos e 10 horas. É o tempo que o agendamento bloqueia na sua agenda. |
+
+<Tip>
+Um serviço que tem duas durações (uma sessão de 30 minutos e uma de 1 hora) funciona melhor como duas linhas, cada uma com seu próprio preço e duração.
+</Tip>
+
+<Warning>
+Alterar a moeda não converte seus valores: 45 permanece 45. Verifique seus preços após a mudança.
+</Warning>
+
+---
+
+## Aceitando reservas
+
+Você não precisa de uma agenda para usar o Catálogo: sem um, seu chat ainda exibe seus preços e soma o total. Para aceitar reservas, conecte o [Google Calendar](/pt/integrations/google-calendar) no seu chat, então o Attlas adiciona duas coisas para você:
+
+- um [formulário](/pt/basic/forms) **Agendar horário**: o visitante escolhe um ou mais serviços, depois um horário e então informa seu nome e detalhes de contato;
+- um gatilho que inicia este formulário a partir do menu do chat.
+
+Os horários disponíveis consideram a duração total dos serviços escolhidos. Um serviço de duas horas nunca é oferecido às 17h se você fecha às 18h. O agendamento é criado no seu Google Calendar com os serviços como título e você é notificado.
+
+<Info>
+Cada agendamento mantém uma cópia dos seus serviços e preços. Se você alterar um preço posteriormente, os agendamentos existentes permanecem os mesmos.
+</Info>
+
+---
+
+## O que o visitante recebe
+
+Após o agendamento, o visitante recebe:
+
+- um **e-mail de confirmação**, com botões para adicionar o agendamento ao Google Calendar, Outlook ou Apple Calendar;
+- um **lembrete no dia anterior** e **outro 2 horas antes**, por e-mail e no WhatsApp se ele forneceu seu número;
+- um **link para cancelar**, utilizável até o início do agendamento. Cancelar libera o horário na sua agenda e notifica você.
+
+Se você excluir ou mover o evento no Google Calendar, o visitante é avisado no próximo lembrete e os lembretes seguem o novo horário.
+
+---
+
+## Gerenciando o catálogo com o agente
+
+O agente do painel também pode adicionar, editar e reordenar seus serviços. No modo Manual, ele pede sua aprovação antes de cada alteração.
+
+---
+
+## Planos e catálogos extras
+
+<Note>
+O Catálogo está disponível no plano **Pro**, que inclui um catálogo. Cada chat adicional que precisa de um catálogo ocupa um catálogo extra, adquirido como complemento. No plano Free, a página do Catálogo oferece a opção de fazer upgrade.
+</Note>
+
+Um catálogo pertence a um chat por vez. No menu da página **Catálogo**, você pode:
+
+- **Mover para outro chat…**: o chat que você deixa mantém seus serviços, e eles retornam se o catálogo voltar;
+- **Remover deste chat**: nada é excluído e o catálogo fica disponível para outro chat.
+
+Apenas o proprietário do espaço de trabalho pode comprar um catálogo.
